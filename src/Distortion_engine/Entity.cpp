@@ -176,6 +176,7 @@ void Entity::Destroy()
 }
 
 Scene* Entity::GetMyScene()
-{ { return ApplicationInfo::ActualGame->GetActualScene(); }
+{ 
+	 return ApplicationInfo::ActualGame->GetActualScene(); 
 }
 
