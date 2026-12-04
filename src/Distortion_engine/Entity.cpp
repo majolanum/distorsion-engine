@@ -19,49 +19,49 @@ bool Entity::IsAtTarget()
 		return false;
 }
 
-void Entity::Repulse(Entity* other)
+void Entity::Physique::Repulse(Entity* other)
 {
-	if (m_EntityType == EntityType::Circle && other->m_EntityType == EntityType::Circle)
+	if (owner->m_EntityType == EntityType::Circle && other->m_EntityType == EntityType::Circle)
 		CircleRepulse(other);
-	if (m_EntityType == EntityType::Rectangle && other->m_EntityType == EntityType::Circle)
+	if (owner->m_EntityType == EntityType::Rectangle && other->m_EntityType == EntityType::Circle)
 	{
 	}
-	if (m_EntityType == EntityType::Rectangle && other->m_EntityType == EntityType::Rectangle)
+	if (owner->m_EntityType == EntityType::Rectangle && other->m_EntityType == EntityType::Rectangle)
 		RctangleRepulse(other);
-	m_Target.IsSet = false;
+	owner->m_Target.IsSet = false;
 }
 
-void Entity::CircleRepulse(Entity* other)
+void Entity::Physique::CircleRepulse(Entity* other)
 {
-	Vector2f AB = other->GetPosition() - GetPosition();
+	Vector2f AB = other->GetPosition() - owner->GetPosition();
 	Vector2f normal = AB.GetNormalize();
-	float overlap = m_Radius + other->m_Radius - AB.Magnitude();
+	float overlap = owner->m_Radius + other->m_Radius - AB.Magnitude();
 
 	assert(overlap >= 0);
 
-	Vector2f relativeVelocity = m_Velocity - other->m_Velocity;
+	Vector2f relativeVelocity = owner->m_Velocity - other->m_Velocity;
 	float closingSpeed = Vector2f::Dot(relativeVelocity, normal);
 
-	float totalWeight = m_Physique.weight + other->m_Physique.weight;
+	float totalWeight = weight + other->m_Physique.weight;
 	float ratioA = other->m_Physique.weight / totalWeight;
-	float ratioB = m_Physique.weight / totalWeight;
+	float ratioB = weight / totalWeight;
 
-	m_Position -= normal * (overlap * ratioA);
+	owner->m_Position -= normal * (overlap * ratioA);
 	other->m_Position += normal * (overlap * ratioB);
 
 	Vector2f newAVelocity = (normal * -1) * (closingSpeed * ratioA);
 	Vector2f newBVelocity = normal * (closingSpeed * ratioB);
 
-	m_Velocity += newAVelocity;
+	owner->m_Velocity += newAVelocity;
 	other->m_Velocity += newBVelocity;
 
-	float totalRestitutionCoef = (m_Physique.restitutionCoef + other->m_Physique.restitutionCoef) / 2;
+	float totalRestitutionCoef = (restitutionCoef + other->m_Physique.restitutionCoef) / 2;
 
-	m_Velocity += newAVelocity * totalRestitutionCoef;
+	owner->m_Velocity += newAVelocity * totalRestitutionCoef;
 	other->m_Velocity += newBVelocity * totalRestitutionCoef;
 }
 
-void Entity::RctangleRepulse(Entity* other)
+void Entity::Physique::RctangleRepulse(Entity* other)
 {
 }
 
@@ -147,7 +147,6 @@ void Entity::Update(float deltaTime)
 		UpdateCollider(GetPosition(), m_Width, m_Height);
 	else
 		UpdateCollider(GetPosition(0, 0), m_Width, m_Height);
-	OnUpdate();
 }
 
 void Entity::Draw(Window* w)

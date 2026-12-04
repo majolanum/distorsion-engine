@@ -10,7 +10,6 @@ enum class EntityType
 	Circle = 2,
 };
 
-
 class Entity : public Sprite, public Collider
 {
 	struct Target
@@ -19,10 +18,16 @@ class Entity : public Sprite, public Collider
 		Vector2f TargetDirection = {};
 		bool IsSet = false;
 	} m_Target;
+
 	struct Physique {
+		Entity* owner = nullptr;
 		bool haveRigBody = false;
 		int weight = 1;
 		float restitutionCoef = 1;
+
+		void Repulse(Entity* other);
+		void CircleRepulse(Entity* other);
+		void RctangleRepulse(Entity* other);
 	} m_Physique;
 
 private:
@@ -39,9 +44,6 @@ private:
 	void Update(float deltaTime);
 	void Draw(Window*) override;
 	bool IsAtTarget();
-	void Repulse(Entity* other);
-	void CircleRepulse(Entity* other);
-	void RctangleRepulse(Entity* other);
 
 protected:
 	Entity() : Sprite() {};
@@ -60,7 +62,7 @@ public:
 	/// </summary>
 	void SetCollider(bool newState, ColliderType newType, float newRadius = -1);
 
-	void SetRigBody(bool newState) { m_Physique.haveRigBody = newState; }
+	void SetRigBody(bool newState) { m_Physique.haveRigBody = newState; m_Physique.owner = this; }
 	void SetIndex(int index) { m_Index = index; }
 
 	void SetSize(Vector2f newSize) { m_Width = newSize.x, m_Height = newSize.y; }
@@ -68,10 +70,12 @@ public:
 
 	void SetPosition(Vector2f position, float anchorX = 0.5f, float anchorY = 0.5f);
 	Vector2f GetPosition(float anchorX = 0.5f, float anchorY = 0.5f);
-	
+
 	void GoToPosition(Vector2f position, float speed = 0);
 	void GoToDirection(Vector2f position, float speed = 0);
+
 	void AddVelocity(Vector2f velocity) { m_Velocity = velocity; }
+	Vector2f GetVelocity() const { return m_Velocity; }
 
 	void Destroy();
 	Scene* GetMyScene();

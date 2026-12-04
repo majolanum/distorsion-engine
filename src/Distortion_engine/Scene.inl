@@ -2,6 +2,7 @@
 
 #include "Scene.h"
 #include "Entity.h"
+#include "Sample/SampleEntity.h"
 
 template<typename T>
 inline T* Scene::NewEntity(Vector2f position, Vector2f size, std::string texturPath, int zAxis)

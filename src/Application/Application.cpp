@@ -50,6 +50,7 @@ void Application::RunApplication()
 
 	if (m_ActualGame != nullptr)
 	{
+		FixedUpdate();
 		m_ActualGame->Update(ApplicationInfo::GetDeltaTime());
 		if (!m_ActualGame->IsRuning)
 		{
@@ -83,6 +84,18 @@ void Application::EndApplication()
 	}
 	m_AllGame.clear();
 	delete m_MainWindow;
+}
+
+void Application::FixedUpdate()
+{
+	accDeltaTime += ApplicationInfo::GetDeltaTime();
+	while (accDeltaTime >= m_FixedDeltaTime)
+	{
+		if (m_ActualGame->GetActualScene())
+			m_ActualGame->GetActualScene()->FixedUpdate(m_FixedDeltaTime);
+			accDeltaTime -= m_FixedDeltaTime;
+	}
+
 }
 
 void Application::GetEvent()

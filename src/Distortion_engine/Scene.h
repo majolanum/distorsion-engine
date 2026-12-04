@@ -16,7 +16,11 @@ private:
 
 	std::string m_SceneName;
 
+	Vector2f m_Gravity = { 0,0 };
+	float m_InertieCoef = 0;
+
 	void Update(float DeltaTime);
+	void FixedUpdate(float fixedDeltaTime);
 	void DoCollide();
 	void Draw(Window*)override;
 
@@ -56,9 +60,12 @@ public:
 	bool IsInside(Entity* entity);
 	void RemoveEntity(Entity* entityToRemove, std::vector<Entity*>&vector);
 
+	void SetGravity(Vector2f newGravity = { 0.f,981.f }) { m_Gravity = newGravity; }
+	void SetInertie(float newInertie) { m_InertieCoef = newInertie; }
 	~Scene();
 
 	friend class SceneManager;
+	friend class Application;
 };
 
 #include "Scene.inl"

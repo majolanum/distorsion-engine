@@ -26,9 +26,13 @@ private:
 	std::string m_SelecteGame = "Select_Game";
 
 	bool run = false;
+	float accDeltaTime;
+	float m_FixedDeltaTime= 1/60.f; 
 
 	Application() = default;
 	static Application* instance;
+
+	void FixedUpdate();
 
 	void GetEvent();
 	void InitApplication();

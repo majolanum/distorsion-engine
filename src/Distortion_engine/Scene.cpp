@@ -13,7 +13,7 @@ void Scene::Update(float DeltaTime)
 	//Update
 	for (Entity* entity : m_AllEntity)
 	{
-		entity->Update(DeltaTime);
+		entity->OnUpdate();
 
 		if (entity->toDestroy)
 		{
@@ -21,9 +21,6 @@ void Scene::Update(float DeltaTime)
 			m_EntityToDestroy.push_back(entity);
 		}
 	}
-
-	//Collide
-	DoCollide();
 
 	//Destroy
 	for (Entity* entity : m_EntityToDestroy)
@@ -41,6 +38,22 @@ void Scene::Update(float DeltaTime)
 			m_AllEntity.emplace(m_AllEntity.begin() + entity->zAxis, entity);
 	}
 	m_EntityToAdd.clear();
+}
+
+void Scene::FixedUpdate(float fixedDeltaTime)
+{
+	for (Entity* entity : m_AllEntity)
+	{
+		entity->AddVelocity(m_Gravity);
+
+		Vector2f velocityLost = entity->GetVelocity() * m_InertieCoef;
+		entity->AddVelocity(velocityLost * -1);
+
+		entity->Update(fixedDeltaTime);
+	}
+
+	//Collide
+	DoCollide();
 }
 
 void Scene::DoCollide()
@@ -65,8 +78,7 @@ void Scene::DoCollide()
 				continue;
 
 			if (entity->m_Physique.haveRigBody && otherEntity->m_Physique.haveRigBody)
-				entity->Repulse(otherEntity);
-			
+				entity->m_Physique.Repulse(otherEntity);
 
 			entity->OnCollide(otherEntity);
 			otherEntity->OnCollide(entity);
@@ -81,9 +93,9 @@ bool Scene::IsInside(Entity* entity)
 	float entityWidth = entity->m_Width;
 	float entityHeight = entity->m_Height;
 
-	if (entityPos.x < mousPos.x && 
+	if (entityPos.x < mousPos.x &&
 		entityPos.y < mousPos.y &&
-		entityPos.x + entityWidth > mousPos.x && 
+		entityPos.x + entityWidth > mousPos.x &&
 		entityPos.y + entityHeight > mousPos.y)
 		return true;
 	else
