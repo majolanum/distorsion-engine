@@ -41,6 +41,7 @@ public:
 	bool operator== (const Vector2f& other);
 	bool operator<= (const Vector2f& other);
 	bool operator>= (const Vector2f& other);
+	bool operator!=(const Vector2f& other);
 	bool operator< (const Vector2f& other);
 	bool operator> (const Vector2f& other);
 };

@@ -5,13 +5,13 @@
 
 using namespace Utils;
 
-static int Srand(int min, int max)
+int Srand(int min, int max)
 {
 	int r = min + (rand() % (max - min + 1));
 	return r;
 }
 
-static int AskInt(const char* msg, int min, int max)
+int AskInt(const char* msg, int min, int max)
 {
 	int value = 0;
 	do {

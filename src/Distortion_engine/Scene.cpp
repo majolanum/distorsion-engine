@@ -1,11 +1,19 @@
 #include "Scene.h"
 #include "InputManager.h"
 #include "Entity.h"
+#include "Application/ApplicationInfo.h"
 
 Scene::Scene(std::string sceneName) : m_SceneName(sceneName)
 {
 	m_AllEntity.clear();
 	m_EntityToDestroy.clear();
+}
+
+void Scene::CheckSceneLimites()
+{
+	for (Entity* entity : m_AllEntity)
+		for (SceneLimite& sceneLimite : m_SceneLimites)
+			sceneLimite.TryCollide(entity);
 }
 
 void Scene::Update(float DeltaTime)
@@ -44,16 +52,22 @@ void Scene::FixedUpdate(float fixedDeltaTime)
 {
 	for (Entity* entity : m_AllEntity)
 	{
+		if(m_Gravity != Vector2f{0,0})
 		entity->AddVelocity(m_Gravity);
 
-		Vector2f velocityLost = entity->GetVelocity() * m_InertieCoef;
-		entity->AddVelocity(velocityLost * -1);
+		if (m_InertieCoef != 0)
+		{
+			Vector2f velocityLost = entity->GetVelocity() * m_InertieCoef;
+			entity->AddVelocity(velocityLost * -1);
+		}
 
 		entity->Update(fixedDeltaTime);
 	}
 
 	//Collide
 	DoCollide();
+	if(isSceneLimited)
+		CheckSceneLimites();
 }
 
 void Scene::DoCollide()
@@ -123,6 +137,22 @@ void Scene::Draw(Window* w)
 	}
 }
 
+void Scene::SetIsSceneLimited(bool newState)
+{
+	isSceneLimited = newState;
+	if (isSceneLimited)
+	{
+		m_SceneLimites.push_back({ { 0, 0 }, {0, -1} }); //TOP		
+		m_SceneLimites.push_back({ { 0, 0 }, { -1, 0 } });//LEFT
+		m_SceneLimites.push_back({ {0.f, ApplicationInfo::GetWindowHeight() }, { 0, 1 } });//BOTTOM
+		m_SceneLimites.push_back({ { ApplicationInfo::GetWindowWidth(), 0.f }, { 1, 0  } }); //RIGHT
+	}
+	else
+		if (m_SceneLimites.size() != 0)
+			m_SceneLimites.clear();
+
+}
+
 Scene::~Scene()
 {
 	for (Entity* e : m_AllEntity)
@@ -140,4 +170,23 @@ Scene::~Scene()
 		}
 	}
 	m_EntityToDestroy.clear();
+}
+
+void Scene::SceneLimite::TryCollide(Entity* entity)
+{
+	//Detect
+	Vector2f AB = point - entity->GetPosition();
+	
+	float distance = Vector2f::Dot(AB, normal);
+	float overlap = entity->m_Radius - distance;
+	if (overlap < 0)
+		return;
+
+	//Correction
+	Vector2f overlapCorrection = (normal * -1) * overlap;
+	entity->m_Position += overlapCorrection;
+
+	float closingSpeed = Vector2f::Dot(entity->GetVelocity(), normal);
+	Vector2f deltaA = (normal * -1) * closingSpeed;
+	entity->AddVelocity(deltaA);
 }

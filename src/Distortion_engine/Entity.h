@@ -54,11 +54,11 @@ protected:
 	virtual void OnDestroy() {}
 
 	int GetIndex() const { return m_Index; }
-public:
 
+public:
 	/// <summary>
 	/// Set if the entity can collide with other entity.
-	/// If type 1 : radius = -1
+	/// If type rect : radius = -1
 	/// </summary>
 	void SetCollider(bool newState, ColliderType newType, float newRadius = -1);
 

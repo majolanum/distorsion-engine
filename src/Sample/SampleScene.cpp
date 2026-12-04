@@ -12,6 +12,8 @@ void SampleScene::OnInitialize()
 	Entity2->SetRigBody(true);
 
 	Entity1->GoToPosition(Entity2->GetPosition(), 100);
+	
+	SetIsSceneLimited(true);
 }
 
 void SampleScene::OnUpdate()

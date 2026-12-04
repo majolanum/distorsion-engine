@@ -4,9 +4,9 @@
 
 namespace Utils
 {
-	static int Srand(int min, int max);
+	int Srand(int min, int max);
 	
-	static int AskInt(const char* msg, int min, int max);
+	int AskInt(const char* msg, int min, int max);
 
 	class FileManager
 	{

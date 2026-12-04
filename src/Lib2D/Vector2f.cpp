@@ -129,6 +129,11 @@ bool Vector2f::operator>=(const Vector2f& other)
 	return x >= other.x && y >= other.y;
 }
 
+bool Vector2f::operator!=(const Vector2f& other)
+{
+	return x != other.x && y !=other.y;
+}
+
 bool Vector2f::operator<(const Vector2f& other)
 {
 	return x < other.x && y < other.y;
