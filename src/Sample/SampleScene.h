@@ -9,7 +9,6 @@ private:
 	SampleEntity* Entity2 = nullptr;
 
 public :
-	SampleScene(std::string name) : Scene(name) {}
 	void OnInitialize() override;
 	void OnUpdate() override;
 };

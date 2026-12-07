@@ -1,27 +1,26 @@
 #pragma once
-#include <vector>
 #include <string>
 
-#include "SceneManager.h"
-
 class Window;
+class SceneManager;
+class SoundManager;
 
 class Game
 {
 private:
 	std::string m_Name;
-	std::string m_GameIconLink;
-	bool m_IsInitialized = false;
-
+	std::string m_IconLink;
+	
 	void Initialize();
 	void Update(float deltaTime);
 	void DrawActualGame(Window* w);
 	void EndGame();
 
 protected:
-	Game(std::string gameName, std::string gameIconLink) : m_Name(gameName), m_GameIconLink(gameIconLink) {}
-	bool IsRuning = true;
+	Game() = default; 
+	bool isRuning = true;
 	SceneManager* m_SceneManager = nullptr;
+	SoundManager* m_SoundManager = nullptr;
 
 	virtual void OnInitialize() {}
 	virtual void OnUpdate() {}

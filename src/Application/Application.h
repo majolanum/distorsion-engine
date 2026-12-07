@@ -56,6 +56,9 @@ public:
 template<typename T>
 inline void Application::AddGame(std::string gameName, std::string gameIconLink)
 {
-	T* newGame = new T(gameName, gameIconLink);
+	T* newGame = new T();
+	static_cast<Game*>(newGame)->m_IconLink = gameIconLink;
+	static_cast<Game*>(newGame)->m_Name = gameName;
+
 	m_AllGame.push_back(newGame);
 }

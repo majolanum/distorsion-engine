@@ -40,7 +40,7 @@ private:
 	void Draw(Window*)override;
 
 protected:
-	Scene(std::string sceneName);
+	Scene() = default;
 	bool m_SceneCompleted = false;
 
 	virtual void OnInitialize() {}

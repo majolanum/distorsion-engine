@@ -13,6 +13,8 @@ private:
 	void DrawActualScene(Window*);
 
 public:
+	SceneManager() = default;
+
 	bool ChangeSceneTo(std::string sceneName);
 	bool SceneFinished() const { return m_ActualScene->m_SceneCompleted; }
 
@@ -32,7 +34,9 @@ public:
 template<typename T>
 inline void SceneManager::AddScene(std::string sceneName) 
 {
-	T* newScene = new T(sceneName);
+	T* newScene = new T();
+	static_cast<Scene*>(newScene)->m_SceneName = sceneName;
+
 	m_AllScene.push_back(newScene);
 }
 

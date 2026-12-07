@@ -28,9 +28,9 @@ bool SelectGame::SetAllGame(std::vector<Game*> allGame)
 	{
 		if (g == this)
 			continue;
-		if (g->m_GameIconLink != "")
+		if (g->m_IconLink != "")
 		{
-			gameList.emplace( g->m_GameIconLink, g->m_Name);
+			gameList.emplace( g->m_IconLink, g->m_Name);
 		}
 	}
 	if (gameList.empty() == false)

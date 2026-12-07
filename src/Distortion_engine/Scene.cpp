@@ -6,12 +6,6 @@
 
 #include <iterator>
 
-Scene::Scene(std::string sceneName) : m_SceneName(sceneName)
-{
-	m_AllEntity.clear();
-	m_EntityToDestroy.clear();
-}
-
 void Scene::CheckSceneLimites()
 {
 	for (Entity* entity : m_AllEntity)
