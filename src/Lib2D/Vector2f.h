@@ -45,4 +45,5 @@ public:
 	bool operator< (const Vector2f& other);
 	bool operator> (const Vector2f& other);
 };
+	Vector2f operator*(float scalar, const Vector2f& vector);
 

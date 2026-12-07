@@ -13,7 +13,7 @@ void SelecteGameScene::OnUpdate()
 {
 	for (GameIcon* GI : m_AllGameIcon)
 	{
-		if (IsInside(GI) && InputManager::Get()->IsKeyDown(Mouse_Left))
+		if (GI->IsInside(InputManager::Get()->GetMousePosition()) && InputManager::Get()->IsKeyDown(Mouse_Left))
 		{
 			m_SceneCompleted = true;
 			m_SelectedGame = GI->GetGameName();

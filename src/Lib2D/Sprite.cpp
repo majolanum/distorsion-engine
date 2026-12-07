@@ -42,4 +42,8 @@ void Sprite::Draw(Window* w)
 
 Sprite::~Sprite()
 {
+	if (m_Surface)
+		SDL_DestroySurface(m_Surface);
+	if (m_Texture)
+		SDL_DestroyTexture(m_Texture);
 }

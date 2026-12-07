@@ -15,18 +15,18 @@ Application* Application::Get()
 	return instance;
 }
 
-void Application::LauchApp()
+void Application::LauchApp(const char* windowName, float width, float height, Color clearColor)
 {
-	InitApplication();
+	InitApplication(windowName, width, height, clearColor);
 	while (run)
 		RunApplication();
 	EndApplication();
 }
 
-void Application::InitApplication()
+void Application::InitApplication(const char* windowName, float width, float height, Color clearColor)
 {
 	m_MainWindow = new Window();
-	ApplicationInfo::SetWindowSize(m_MainWindow->OpenWindow());
+	ApplicationInfo::SetWindowSize(m_MainWindow->OpenWindow(windowName, width, height, clearColor));
 
 	m_ImputeManager = InputManager::Get();
 
@@ -93,7 +93,7 @@ void Application::FixedUpdate()
 	{
 		if (m_ActualGame->GetActualScene())
 			m_ActualGame->GetActualScene()->FixedUpdate(m_FixedDeltaTime);
-			accDeltaTime -= m_FixedDeltaTime;
+		accDeltaTime -= m_FixedDeltaTime;
 	}
 
 }

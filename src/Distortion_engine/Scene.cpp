@@ -1,7 +1,10 @@
 #include "Scene.h"
 #include "InputManager.h"
 #include "Entity.h"
+#include "Wall.h"
 #include "Application/ApplicationInfo.h"
+
+#include <iterator>
 
 Scene::Scene(std::string sceneName) : m_SceneName(sceneName)
 {
@@ -43,7 +46,11 @@ void Scene::Update(float DeltaTime)
 		if (entity->zAxis == -1)
 			m_AllEntity.push_back(entity);
 		else
-			m_AllEntity.emplace(m_AllEntity.begin() + entity->zAxis, entity);
+		{
+			auto iterrator = m_AllEntity.begin();
+			std::advance(iterrator, entity->zAxis); // avance Iterrator de zAxis
+			m_AllEntity.insert(iterrator, entity);
+		}
 	}
 	m_EntityToAdd.clear();
 }
@@ -52,8 +59,8 @@ void Scene::FixedUpdate(float fixedDeltaTime)
 {
 	for (Entity* entity : m_AllEntity)
 	{
-		if(m_Gravity != Vector2f{0,0})
-		entity->AddVelocity(m_Gravity);
+		if (m_Gravity != Vector2f{ 0,0 })
+			entity->AddVelocity(m_Gravity);
 
 		if (m_InertieCoef != 0)
 		{
@@ -61,12 +68,12 @@ void Scene::FixedUpdate(float fixedDeltaTime)
 			entity->AddVelocity(velocityLost * -1);
 		}
 
-		entity->Update(fixedDeltaTime);
+		entity->FixedUpdate(fixedDeltaTime);
 	}
 
 	//Collide
 	DoCollide();
-	if(isSceneLimited)
+	if (isSceneLimited)
 		CheckSceneLimites();
 }
 
@@ -76,10 +83,18 @@ void Scene::DoCollide()
 	{
 		auto it2 = it1;
 		it2++;
+		Entity* entity = *it1;
+
+		for (Wall* wall : m_AllWall)
+		{
+			if (wall->haveRigBody == false) continue;
+
+			if (wall->IsCollide(entity))
+				wall->Repulse(entity);
+		}
 
 		for (;it2 != m_AllEntity.end();it2++)
 		{
-			Entity* entity = *it1;
 			Entity* otherEntity = *it2;
 
 			if (entity->toDestroy || otherEntity->toDestroy)
@@ -100,41 +115,48 @@ void Scene::DoCollide()
 	}
 }
 
-bool Scene::IsInside(Entity* entity)
-{
-	Vector2f mousPos = InputManager::Get()->GetMousePosition();
-	Vector2f entityPos = entity->m_Position;
-	float entityWidth = entity->m_Width;
-	float entityHeight = entity->m_Height;
-
-	if (entityPos.x < mousPos.x &&
-		entityPos.y < mousPos.y &&
-		entityPos.x + entityWidth > mousPos.x &&
-		entityPos.y + entityHeight > mousPos.y)
-		return true;
-	else
-		return false;
-}
 
 void Scene::RemoveEntity(Entity* entityToRemove, std::vector<Entity*>& vector)
 {
-	int size = vector.size() - 1;
+	//Find : cherche dans vector l'élément a enlever
+	auto entityIterator = std::find(vector.begin(), vector.end(), entityToRemove);
+	vector.erase(entityIterator);
+}
 
-	for (int i = size; i >= 0; i--)
-	{
-		if (vector[i] == entityToRemove)
-		{
-			vector.erase(vector.begin() + i);
-		}
-	}
+void Scene::RemoveEntity(Entity* entityToRemove, std::list<Entity*>& vector)
+{
+	auto entityIterator = std::find(vector.begin(), vector.end(), entityToRemove);
+	vector.erase(entityIterator);
 }
 
 void Scene::Draw(Window* w)
 {
+	for (Wall* wall : m_AllWall)
+	{
+		wall->Draw(w);
+	}
+
 	for (Entity* e : m_AllEntity)
 	{
 		e->Draw(w);
 	}
+}
+
+void Scene::CreatWall(Vector2f topLeft, Vector2f size, std::string texturPath, Color color, float restitutionCoef)
+{
+	Wall* newWall = new Wall();
+	if (texturPath.empty() == false)
+	{
+		newWall->LoadTexture(texturPath.c_str());
+		newWall->haveSprite = true;
+	}
+	newWall->SetPosition(topLeft);
+	newWall->SetSize(size);
+	newWall->m_Color = color;
+	newWall->restitutionCoef = restitutionCoef;
+	newWall->m_ColliderType = ColliderType::Rectangle;
+
+	m_AllWall.push_back(newWall);
 }
 
 void Scene::SetIsSceneLimited(bool newState)
@@ -176,7 +198,7 @@ void Scene::SceneLimite::TryCollide(Entity* entity)
 {
 	//Detect
 	Vector2f AB = point - entity->GetPosition();
-	
+
 	float distance = Vector2f::Dot(AB, normal);
 	float overlap = entity->m_Radius - distance;
 	if (overlap < 0)
@@ -187,6 +209,6 @@ void Scene::SceneLimite::TryCollide(Entity* entity)
 	entity->m_Position += overlapCorrection;
 
 	float closingSpeed = Vector2f::Dot(entity->GetVelocity(), normal);
-	Vector2f deltaA = (normal * -1) * closingSpeed;
-	entity->AddVelocity(deltaA);
+	Vector2f deltaA = -1.f * normal * closingSpeed;
+	entity->AddVelocity(deltaA * 2);
 }

@@ -41,7 +41,7 @@ private:
 	Vector2f m_Velocity = {};
 
 	void Move(float deltaTime);
-	void Update(float deltaTime);
+	void FixedUpdate(float deltaTime);
 	void Draw(Window*) override;
 	bool IsAtTarget();
 
@@ -74,14 +74,18 @@ public:
 	void GoToPosition(Vector2f position, float speed = 0);
 	void GoToDirection(Vector2f position, float speed = 0);
 
-	void AddVelocity(Vector2f velocity) { m_Velocity = velocity; }
+	void AddVelocity(Vector2f velocity) { m_Velocity += velocity; }
+	void SetVelocity(Vector2f newVelocity) { m_Velocity = newVelocity; }
 	Vector2f GetVelocity() const { return m_Velocity; }
+
+	bool IsInside(Vector2f position);
 
 	void Destroy();
 	Scene* GetMyScene();
 
 	friend class Collider;
 	friend class Scene;
+	friend class Wall;
 };
 
 #include "Entity.inl"

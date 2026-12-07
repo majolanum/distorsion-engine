@@ -10,12 +10,13 @@ class Window;
 
 class Sprite : public Transformable, public Drawable
 {
+private:
+	SDL_Surface* m_Surface = {};
+	SDL_Texture* m_Texture = {};
+	
 protected:
 	float m_Width = 0.0f;
 	float m_Height = 0.0f;
-	SDL_Surface* m_Surface = {};
-	SDL_Texture* m_Texture = {};
-
 	void ChangeTexturePath(std::string newTexturePath);
 
 public:

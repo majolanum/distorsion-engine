@@ -5,9 +5,6 @@
 #include "Lib2D/Window.h"
 #include "Distortion_engine/Game.h"
 
-constexpr int TARGET_FPS = 60;
-constexpr float TARGET_ELAPSED = 1000 / TARGET_FPS;
-
 class InputManager;
 class Timer;
 
@@ -26,7 +23,7 @@ private:
 	std::string m_SelecteGame = "Select_Game";
 
 	bool run = false;
-	float accDeltaTime;
+	float accDeltaTime = 0.f;
 	float m_FixedDeltaTime= 1/60.f; 
 
 	Application() = default;
@@ -35,7 +32,7 @@ private:
 	void FixedUpdate();
 
 	void GetEvent();
-	void InitApplication();
+	void InitApplication(const char* windowName, float width, float height, Color clearColor);
 	void RunApplication();
 	void DrawApplication();
 	void EndApplication();
@@ -48,7 +45,7 @@ public:
 
 	Game* GetActualGame() const { return m_ActualGame; }
 
-	void LauchApp();
+	void LauchApp(const char* windowName = "Distortion engine", float width = 1000, float height = 500, Color clearColor = {0,0,0,255});
 
 	template<typename T>
 	void AddGame(std::string gameName, std::string gameIconLink);

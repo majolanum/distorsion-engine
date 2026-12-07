@@ -11,13 +11,16 @@ void SampleScene::OnInitialize()
 	Entity1->SetRigBody(true);
 	Entity2->SetRigBody(true);
 
-	Entity1->GoToPosition(Entity2->GetPosition(), 100);
-	
+	CreatWall({ 300,100 }, { 10,10 }, "");
+
 	SetIsSceneLimited(true);
 }
 
 void SampleScene::OnUpdate()
 {
+	if (Entity1->IsInside(InputManager::Get()->GetMousePosition()))
+		Entity1->GoToPosition(Entity2->GetPosition(), 100);
+
 	if (InputManager::Get()->IsKeyRelease(Key_echap))
 		m_SceneCompleted = true;
 

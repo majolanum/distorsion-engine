@@ -5,9 +5,10 @@
 #include <iostream>
 
 #include "Lib2D/Drawable.h"
+#include "Lib2D/Color.h"
 
+class Wall;
 class Entity;
-
 
 class Scene : public Drawable
 {
@@ -15,11 +16,11 @@ class Scene : public Drawable
 	{
 		Vector2f point;
 		Vector2f normal;
-
 		void TryCollide(Entity* entity);
 	};
 
 private:
+	std::vector<Wall*> m_AllWall;
 	std::list<Entity*> m_AllEntity;
 	std::vector<Entity*> m_EntityToDestroy;
 	std::vector<Entity*> m_EntityToAdd;
@@ -69,11 +70,13 @@ public:
 	template<typename T>
 	std::vector<T*> GetAllEntity();
 
-	/// <summary>
-	/// Tell if the mouse is insinde the entity 
-	/// </summary>
-	bool IsInside(Entity* entity);
 	void RemoveEntity(Entity* entityToRemove, std::vector<Entity*>& vector);
+	void RemoveEntity(Entity* entityToRemove, std::list<Entity*>& vector);
+
+	/// <summary>
+	/// if texturPath is empty creat a color rectangle
+	/// </summary>
+	void CreatWall(Vector2f topLeft, Vector2f size, std::string texturPath, Color color = Color::White, float restitutionCoef = 1.0f);
 
 	void SetGravity(Vector2f newGravity = { 0.f,981.f }) { m_Gravity = newGravity; }
 	void SetInertie(float newInertie) { m_InertieCoef = newInertie; }

@@ -3,7 +3,7 @@
 #include <SDL3/SDL_init.h>
 #include "Drawable.h"
 
-Vector2f Window::OpenWindow(const char* windowName, float Width, float Height)
+Vector2f Window::OpenWindow(const char* windowName, float width, float height, Color clearColor)
 {
 	if (!SDL_Init(SDL_INIT_VIDEO))
 	{
@@ -11,7 +11,7 @@ Vector2f Window::OpenWindow(const char* windowName, float Width, float Height)
 		exit(1);
 	}
 
-	m_MainWindow = SDL_CreateWindow(windowName, Width, Height, 0);
+	m_MainWindow = SDL_CreateWindow(windowName, width, height, 0);
 	if (m_MainWindow == NULL)
 	{
 		std::cout << "Erreur lors de la creation de la fenêtre" << std::endl;
@@ -19,14 +19,14 @@ Vector2f Window::OpenWindow(const char* windowName, float Width, float Height)
 		exit(1);
 	}
 
-	m_Renderer = SDL_CreateRenderer(m_MainWindow,"");
+	m_Renderer = SDL_CreateRenderer(m_MainWindow, "");
 	if (m_Renderer == NULL)
 	{
 		std::cout << "Erreur lors de la creation du renderer" << std::endl;
 		std::cout << "code de l erreur :" << SDL_GetError() << std::endl;
 		exit(1);
 	}
-	
+
 	bool VSyncActived = SDL_SetRenderVSync(m_Renderer, 0);
 	if (VSyncActived == false)
 	{
@@ -35,13 +35,14 @@ Vector2f Window::OpenWindow(const char* windowName, float Width, float Height)
 		exit(1);
 	}
 
+	m_ClearColor = clearColor;
 	isWindowOpen = true;
-	return { Width, Height };
+	return { width, height };
 }
 
 void Window::ClearWindow()
 {
-	SDL_SetRenderDrawColor(m_Renderer, 0, 0, 0, 255);
+	SDL_SetRenderDrawColor(m_Renderer, m_ClearColor.r, m_ClearColor.g, m_ClearColor.b, m_ClearColor.a);
 	SDL_RenderClear(m_Renderer);
 }
 

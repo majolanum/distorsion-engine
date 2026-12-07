@@ -140,7 +140,7 @@ void Entity::Move(float deltaTime)
 	m_Position += m_Velocity * deltaTime;
 }
 
-void Entity::Update(float deltaTime)
+void Entity::FixedUpdate(float deltaTime)
 {
 	Move(deltaTime);
 	if (m_EntityType == EntityType::Circle)
@@ -148,6 +148,17 @@ void Entity::Update(float deltaTime)
 	else
 		UpdateCollider(GetPosition(0, 0), m_Width, m_Height);
 }
+
+bool Entity::IsInside(Vector2f position)
+{
+	if (m_EntityType == EntityType::Rectangle)
+		return m_Position.x < position.x && m_Position.y < position.y && m_Position.x + m_Width > position.x 
+		&& m_Position.y + m_Height > position.y;
+
+	if (m_EntityType == EntityType::Circle)
+		return Vector2f::DistanceSqr(m_Position, position) < m_Radius * m_Radius;
+}
+
 
 void Entity::Draw(Window* w)
 {
@@ -176,7 +187,7 @@ void Entity::Destroy()
 }
 
 Scene* Entity::GetMyScene()
-{ 
-	 return ApplicationInfo::ActualGame->GetActualScene(); 
+{
+	return ApplicationInfo::ActualGame->GetActualScene();
 }
 

@@ -76,6 +76,10 @@ Vector2f& Vector2f::operator-=(const float value)
 	return *this;
 }
 
+Vector2f operator*(float scalar, const Vector2f& vector)
+{
+	return vector * scalar;
+}
 
 
 Vector2f Vector2f::operator+(Vector2f other) const
