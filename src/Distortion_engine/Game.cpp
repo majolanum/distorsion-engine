@@ -1,7 +1,9 @@
 #include "Game.h"
+#include "Utils.h"
 
 #include "SceneManager.h"
 #include "SoundManager.h"
+
 
 void Game::Initialize()
 {
@@ -17,6 +19,11 @@ void Game::Update(float deltaTime)
 	OnUpdate();
 }
 
+Scene* Game::GetActualScene() const
+{
+	return m_SceneManager->GetActualScene();
+}
+
 void Game::DrawActualGame(Window* w)
 {
 	m_SceneManager->DrawActualScene(w);
@@ -24,14 +31,8 @@ void Game::DrawActualGame(Window* w)
 
 void Game::EndGame()
 {
-	if (m_SceneManager)
-		delete m_SceneManager;
-	m_SceneManager = nullptr;
-
-	if (m_SoundManager)
-		delete m_SoundManager;
-	m_SoundManager = nullptr;
-
+	DeletePtr(m_SceneManager);
+	DeletePtr(m_SoundManager);
 }
 
 Game::~Game()

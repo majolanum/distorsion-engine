@@ -16,7 +16,7 @@ void SelectGame::OnUpdate()
 	if (m_SceneManager->SceneFinished())
 	{
 		Application::Get()->ChangeGame(m_SelectGameScene->GetChosenGame());
-		IsRuning = false;
+		isRuning = false;
 	}
 }
 

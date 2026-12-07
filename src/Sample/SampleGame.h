@@ -3,11 +3,8 @@
 
 class SampleGame : public Game
 {
-public:
-	using Game::Game;
-
+public:	
 	void OnInitialize() override;
-	void OnUpdate() override;
-	
+	void OnUpdate() override;	
 };
 

@@ -152,11 +152,11 @@ void Entity::FixedUpdate(float deltaTime)
 bool Entity::IsInside(Vector2f position)
 {
 	if (m_EntityType == EntityType::Rectangle)
-		return m_Position.x < position.x && m_Position.y < position.y && m_Position.x + m_Width > position.x 
+		return m_Position.x < position.x && m_Position.y < position.y && m_Position.x + m_Width > position.x
 		&& m_Position.y + m_Height > position.y;
 
 	if (m_EntityType == EntityType::Circle)
-		return Vector2f::DistanceSqr(m_Position, position) < m_Radius * m_Radius;
+		return  Vector2f::Distance(m_Position, position) < m_Radius;
 }
 
 
@@ -183,7 +183,6 @@ void Entity::Draw(Window* w)
 void Entity::Destroy()
 {
 	toDestroy = true;
-	OnDestroy();
 }
 
 Scene* Entity::GetMyScene()

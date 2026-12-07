@@ -5,7 +5,7 @@
 namespace Utils
 {
 	int Srand(int min, int max);
-	
+
 	int AskInt(const char* msg, int min, int max);
 
 	class FileManager
@@ -22,5 +22,6 @@ namespace Utils
 		void Write(int lineNumber, std::string newText);
 	};
 
+#define DeletePtr(p) {if(p){delete p; p = nullptr;}}
 };
 

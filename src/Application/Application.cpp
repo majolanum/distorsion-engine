@@ -52,7 +52,7 @@ void Application::RunApplication()
 	{
 		FixedUpdate();
 		m_ActualGame->Update(ApplicationInfo::GetDeltaTime());
-		if (!m_ActualGame->IsRuning)
+		if (!m_ActualGame->isRuning)
 		{
 			m_ActualGame->EndGame();
 			m_ActualGame = nullptr;

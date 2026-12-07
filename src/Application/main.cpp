@@ -8,7 +8,7 @@ int main(int argc, char* argv[])
 	Application* App = Application::Get();
 	App->AddGame<SampleGame>("test",ApplicationInfo::GetTemplateLink());
 	App->AddGame<SampleGame>("test2", "../../res/PlaceHolder2.png");
-	App->LauchApp();
+	App->LauchApp("Distortion engine",1280,720);
 
 	return 0;
 }

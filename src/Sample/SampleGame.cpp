@@ -11,6 +11,6 @@ void SampleGame::OnUpdate()
 {
 	if (m_SceneManager->SceneFinished())
 	{
-		IsRuning = false;
+		isRuning = false;
 	}
 }
