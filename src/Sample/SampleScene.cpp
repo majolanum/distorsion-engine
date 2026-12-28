@@ -5,8 +5,8 @@
 
 void SampleScene::OnInitialize()
 {
-	Entity1 = NewEntity<SampleEntity>({ 50, 50 }, 25, ApplicationInfo::GetTemplateLink());
-	Entity2 = NewEntity<SampleEntity>({ 200, 300 }, 25, ApplicationInfo::GetTemplateLink());
+	Entity1 = CreateEntity<SampleEntity>({ 50, 50 }, 25, ApplicationInfo::GetTemplateLink());
+	Entity2 = CreateEntity<SampleEntity>({ 200, 300 }, 25, ApplicationInfo::GetTemplateLink());
 
 	Entity1->SetRigBody(true);
 	Entity2->SetRigBody(true);

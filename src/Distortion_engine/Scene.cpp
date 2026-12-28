@@ -18,18 +18,18 @@ void Scene::Update(float DeltaTime)
 	//Update
 	for (Entity* entity : m_AllEntity)
 	{
-		entity->OnUpdate();
-
 		if (entity->toDestroy)
 		{
-			RemoveEntity(entity, m_AllEntity);
 			m_EntityToDestroy.push_back(entity);
+			continue;
 		}
+		entity->OnUpdate();
 	}
 
 	//Destroy
 	for (Entity* entity : m_EntityToDestroy)
 	{
+		RemoveEntity(entity, m_AllEntity);
 		entity->OnDestroy();
 		delete entity;
 	}
@@ -158,10 +158,10 @@ void Scene::SetIsSceneLimited(bool newState)
 	isSceneLimited = newState;
 	if (isSceneLimited)
 	{
-		m_SceneLimites.push_back({ { 0, 0 }, {0, -1} }); //TOP		
-		m_SceneLimites.push_back({ { 0, 0 }, { -1, 0 } });//LEFT
-		m_SceneLimites.push_back({ {0.f, ApplicationInfo::GetWindowHeight() }, { 0, 1 } });//BOTTOM
-		m_SceneLimites.push_back({ { ApplicationInfo::GetWindowWidth(), 0.f }, { 1, 0  } }); //RIGHT
+		m_SceneLimites.push_back({ { 0, 0 },{ 0, -1 } }); //TOP		
+		m_SceneLimites.push_back({ { 0, 0 },{ -1, 0 } });//LEFT
+		m_SceneLimites.push_back({ { 0.f, ApplicationInfo::GetWindowHeight() },{ 0, 1 } });//BOTTOM
+		m_SceneLimites.push_back({ { ApplicationInfo::GetWindowWidth(), 0.f },{ 1, 0 } }); //RIGHT
 	}
 	else
 		if (m_SceneLimites.size() != 0)
