@@ -2,11 +2,12 @@
 #include "SpaceShip.h"
 #include "Distortion_engine/Entity.h"
 
-class Player : public SpaceShip, public Entity
+class Player : public SpaceShip
 {
 private:
-	float m_PlayerSpeed = 10.f;
-
+	int m_PlayerSpeed = 300;
+	BulletType m_SelectedType = BulletType::Directional;
+	
 public:
 	void OnInitialize() override;
 	void OnUpdate() override;

@@ -1,15 +1,14 @@
 #pragma once
-#include "Distortion_engine/Entity.h"
+#include "Lib2d/Vector2f.h"
+#include "Bullet.h"
 
-class Bullet;
-
-class SpaceShip 
+class SpaceShip: public Entity
 {
 protected:
 	int m_LifeAmount;
 
 public:
 	void Hited(Bullet* bullet);
-	void Shoot(int bulletType);
+	void Shoot(BulletType bulletType);
 };
 

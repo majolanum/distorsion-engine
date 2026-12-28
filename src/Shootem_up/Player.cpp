@@ -10,6 +10,8 @@ void Player::OnInitialize()
 void Player::OnUpdate()
 {
 	Move();
+	if (InputManager::Get()->IsKeyDown(Key_enter))
+		Shoot(m_SelectedType);
 }
 
 void Player::Move()
@@ -17,12 +19,13 @@ void Player::Move()
 	Vector2f pos = GetPosition();
 
 	if (InputManager::Get()->IsKeyDown(Key_z))
-		GoToDirection({ pos.x ,pos.y - 10 },m_PlayerSpeed);
-	if (InputManager::Get()->IsKeyDown(Key_q))
-		GoToDirection({ pos.x - 10,pos.y }, m_PlayerSpeed);
-	if (InputManager::Get()->IsKeyDown(Key_s))
-		GoToDirection({ pos.x ,pos.y + 10 }, m_PlayerSpeed);
-	if (InputManager::Get()->IsKeyDown(Key_d))
-		GoToDirection({ pos.x + 10,pos.y }, m_PlayerSpeed);
-	std::cout << pos.x << '/' << pos.y << std::endl;
+		SetVelocity({ 0,-m_PlayerSpeed });
+	else if (InputManager::Get()->IsKeyDown(Key_q))
+		SetVelocity({ -m_PlayerSpeed,0 });
+	else if (InputManager::Get()->IsKeyDown(Key_s))
+		SetVelocity({ 0,m_PlayerSpeed });
+	else if (InputManager::Get()->IsKeyDown(Key_d))
+		SetVelocity({ m_PlayerSpeed,0 });
+	else
+		SetVelocity({ 0,0 });
 }
