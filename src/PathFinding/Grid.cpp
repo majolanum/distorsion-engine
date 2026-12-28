@@ -6,7 +6,7 @@ void Grid::Init(Vector2i gridSize)
 {
 	m_GridSize = gridSize;
 	Vector2i newCellCoordinates;
-	
+
 	int totalSize = m_GridSize.x * m_GridSize.y;
 
 	for (int i = 0; i < totalSize; i++)
@@ -18,10 +18,19 @@ void Grid::Init(Vector2i gridSize)
 
 		Node<Cell*>* newNode = new Node<Cell*>();
 		newNode->info = newCell;
-		newNode->m_Cost = 1;
+		newNode->cost = 1;
 
 		m_Grid.push_back(newNode);
 	}
+	SetNeighbors();
+}
+
+std::list<Node<Cell*>*> Grid::GetGridList()
+{
+	std::list<Node<Cell*>*>temp;
+	for (Node<Cell*>* node : m_Grid)
+		temp.push_back(node);
+	return temp;
 }
 
 void Grid::SetNeighbors()
@@ -54,16 +63,14 @@ void Grid::SetNeighbors()
 			}
 		}
 	}
-
 }
 
 Node<Cell*>* Grid::GetNode(Vector2i nodeCordinate)
 {
 	for (Node<Cell*>* node : m_Grid)
 	{
-		if(node->info->Is(nodeCordinate))
+		if (node->info->Is(nodeCordinate))
 			return node;
 	}
-
 	return nullptr;
 }
