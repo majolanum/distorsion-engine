@@ -5,7 +5,7 @@
 #include "Sample/SampleEntity.h"
 
 template<typename T>
-inline T* Scene::NewEntity(Vector2f position, Vector2f size, std::string texturPath, int zAxis)
+inline T* Scene::CreateEntity(Vector2f position, Vector2f size, std::string texturPath, int zAxis)
 {
 	T* newEntity = new T();
 	Entity* entity = static_cast<Entity*>(newEntity);
@@ -24,7 +24,7 @@ inline T* Scene::NewEntity(Vector2f position, Vector2f size, std::string texturP
 }
 
 template<typename T>
-inline T* Scene::NewEntity(Vector2f position, float radius, std::string texturPath, int zAxis)
+inline T* Scene::CreateEntity(Vector2f position, float radius, std::string texturPath, int zAxis)
 {
 	T* newEntity = new T();
 	Entity * entity = static_cast<Entity*>(newEntity);

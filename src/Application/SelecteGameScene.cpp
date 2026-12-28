@@ -39,7 +39,7 @@ void SelecteGameScene::SetAllGame(std::map<std::string, std::string> gameList)
 		Vector2f pos = { (windowWidth / 2) - iconSize / 2, (windowHeight / 2) - iconSize / 2 };
 
 		auto it = gameList.begin();
-		GameIcon* GI = NewEntity<GameIcon>(pos, { iconSize ,iconSize }, it->first);
+		GameIcon* GI = CreateEntity<GameIcon>(pos, { iconSize ,iconSize }, it->first);
 		GI->SetGameName(it->second);
 		m_AllGameIcon.push_back(GI);
 		break;
@@ -53,7 +53,7 @@ void SelecteGameScene::SetAllGame(std::map<std::string, std::string> gameList)
 		for (auto it = gameList.begin(); it != gameList.end(); ++it)
 		{
 			Vector2f pos = { posX1 * iterator, posY1 };
-			GameIcon* GI = NewEntity<GameIcon>(pos, { iconSize, iconSize }, it->first);
+			GameIcon* GI = CreateEntity<GameIcon>(pos, { iconSize, iconSize }, it->first);
 			GI->SetGameName(it->second);
 			m_AllGameIcon.push_back(GI);
 			iterator++;

@@ -54,7 +54,7 @@ public:
 	/// <param name="zAxis">tell in wich order draw the entity, default -1 : after the last created entity</param>
 	/// <returns></returns>
 	template<typename T>
-	T* NewEntity(Vector2f position, Vector2f size, std::string texturPath, int zAxis = -1);
+	T* CreateEntity(Vector2f position, Vector2f size, std::string texturPath, int zAxis = -1);
 
 	/// <summary>
 	/// Creat a new Engine entity 
@@ -62,7 +62,7 @@ public:
 	/// <param name="zAxis">tell in wich order draw the entity, default -1 : after the last created entity</param>
 	/// <returns></returns>
 	template<typename T>
-	T* NewEntity(Vector2f position, float radius, std::string texturPath, int zAxis = -1);
+	T* CreateEntity(Vector2f position, float radius, std::string texturPath, int zAxis = -1);
 
 	template<typename T>
 	T* GetEntity();
