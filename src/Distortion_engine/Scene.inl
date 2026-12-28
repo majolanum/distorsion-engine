@@ -7,8 +7,8 @@
 template<typename T>
 inline T* Scene::CreateEntity(Vector2f position, Vector2f size, std::string texturPath, int zAxis)
 {
-	T* newEntity = new T();
-	Entity* entity = static_cast<Entity*>(newEntity);
+	T* CreateEntity = new T();
+	Entity* entity = static_cast<Entity*>(CreateEntity);
 
 	entity->SetPosition(position);
 	entity->SetSize(size);
@@ -19,15 +19,15 @@ inline T* Scene::CreateEntity(Vector2f position, Vector2f size, std::string text
 
 	entity->OnInitialize();
 
-	m_EntityToAdd.push_back(newEntity);
-	return newEntity;
+	m_EntityToAdd.push_back(CreateEntity);
+	return CreateEntity;
 }
 
 template<typename T>
 inline T* Scene::CreateEntity(Vector2f position, float radius, std::string texturPath, int zAxis)
 {
-	T* newEntity = new T();
-	Entity * entity = static_cast<Entity*>(newEntity);
+	T* CreateEntity = new T();
+	Entity * entity = static_cast<Entity*>(CreateEntity);
 
 	entity->SetPosition(position);
 	entity->m_EntityType = EntityType::Circle;
@@ -38,8 +38,8 @@ inline T* Scene::CreateEntity(Vector2f position, float radius, std::string textu
 
 	entity->OnInitialize();
 
-	m_EntityToAdd.push_back(newEntity);
-	return newEntity;
+	m_EntityToAdd.push_back(CreateEntity);
+	return CreateEntity;
 }
 
 template<typename T>

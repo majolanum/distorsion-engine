@@ -33,7 +33,7 @@ const enum Key
 	Key_y = SDLK_Y,
 	Key_z = SDLK_Z,
 	Key_echap = SDLK_ESCAPE,
-	Key_enter = SDLK_KP_ENTER,
+	Key_enter = SDLK_RETURN,
 
 };
 
