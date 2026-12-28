@@ -13,13 +13,17 @@ class Bullet : public Entity
 {
 private:
 	SpaceShip* m_TargetShip;
+	SpaceShip* m_Owner;
 
 public:
 	BulletType m_BulletType;
 	float m_BulletSpeed = 200.f;
 
-	void OnUpdate();
+	void OnUpdate() override;
+	void OnCollide(Entity* collideWith) override;
+
 	void PassedLimite();
 	void SetTargetShip(SpaceShip* ship) { m_TargetShip = ship; }
+	void SetOwner(SpaceShip* owner) { m_Owner = owner; }
 };
 

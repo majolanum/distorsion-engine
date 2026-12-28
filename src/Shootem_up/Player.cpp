@@ -4,7 +4,7 @@
 
 void Player::OnInitialize()
 {
-
+	shipType = ShipType::Player;
 }
 
 void Player::OnUpdate()

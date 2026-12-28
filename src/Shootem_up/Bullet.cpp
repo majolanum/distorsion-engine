@@ -11,6 +11,12 @@ void Bullet::OnUpdate()
 	PassedLimite();
 }
 
+void Bullet::OnCollide(Entity* collideWith)
+{
+	if (collideWith == m_Owner) return;
+	if (static_cast<SpaceShip*>(collideWith)->shipType == m_Owner->shipType) return;
+}
+
 void Bullet::PassedLimite()
 {
 	Vector2f pos = GetPosition();
