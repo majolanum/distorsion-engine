@@ -9,8 +9,8 @@ void ShootingScene::OnInitialize()
 	m_PLayer = CreateEntity<Player>({ 10,10 }, { 100,100 }, "../../res/shootem_up/Player.png");
 	EnemyManager::Get()->SetScene(this);
 	EnemyManager::Get()->CreateNewEnemy(EnemyType::SmallShip, { 100,100 });
-
-	EnemyManager::Get()->GetRandomShip();
+	EnemyManager::Get()->CreateNewEnemy(EnemyType::MediumShip, { 200,200 });
+	EnemyManager::Get()->CreateNewEnemy(EnemyType::BigShip, { 300,300 });
 }
 
 void ShootingScene::OnUpdate()

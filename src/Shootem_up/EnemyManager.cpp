@@ -26,15 +26,23 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 	case EnemyType::SmallShip:
 	{
 		SmallShip* newShip = m_Scene->CreateEntity<SmallShip>(position, { 50,50 }, "../../res/Shootem_up/SmallEnemy.png");
-		newShip->AddLifePoint(3);
+		newShip->AddLifePoint(1);
 		enemysVector.smallShips.push_back(newShip);
+		break;
 	}
 	case EnemyType::MediumShip:
 	{
-
+		MediumShip* newShip = m_Scene->CreateEntity<MediumShip>(position, { 100,100 }, "../../res/Shootem_up/MediumEnemy.png");
+		newShip->AddLifePoint(2);
+		enemysVector.mediumShips.push_back(newShip);
+		break;
 	}
 	case EnemyType::BigShip:
 	{
+		BigShip* newShip = m_Scene->CreateEntity<BigShip>(position, { 120,120 }, "../../res/Shootem_up/BigEnemy.png");
+		newShip->AddLifePoint(3);
+		enemysVector.bigShips.push_back(newShip);
+		break;
 	}
 
 	}

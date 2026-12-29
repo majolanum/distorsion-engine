@@ -3,8 +3,7 @@
 #include "SpaceShip.h"
 
 void Bullet::OnUpdate()
-{
-	
+{	
 	if (m_BulletType == BulletType::Automatic)
 	{
 		SetVelocity({ 0,0 });

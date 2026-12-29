@@ -20,8 +20,8 @@ void SpaceShip::Shoot(BulletType bulletType, std::string texturePath)
 		newBullet->m_BulletType = bulletType;
 		newBullet->SetOwner(this);
 		newBullet->SetTargetShip(EnemyManager::Get()->GetRandomShip());
-
 	}
+
 	if (bulletType == BulletType::Directional)
 	{
 		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 40,40 }, texturePath);

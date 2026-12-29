@@ -27,6 +27,7 @@ void Player::OnUpdate()
 		canShoot = false;
 		shootingCooldown = stockShootingCooldown;
 	}
+
 	if (InputManager::Get()->IsKeyRelease(Key_x))
 	{
 		if (m_SelectedType == BulletType::Directional)
