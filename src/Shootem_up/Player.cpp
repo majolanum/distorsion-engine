@@ -23,9 +23,16 @@ void Player::OnUpdate()
 
 	if (InputManager::Get()->IsKeyDown(Key_enter) && canShoot)
 	{
-		Shoot(m_SelectedType, "../../res/Shootem_up / PlayerBullets / PlayerBullet1.png");
+		Shoot(m_SelectedType, "../../res/Shootem_up/PlayerBullets/PlayerTracker3.png");
 		canShoot = false;
 		shootingCooldown = stockShootingCooldown;
+	}
+	if (InputManager::Get()->IsKeyRelease(Key_x))
+	{
+		if (m_SelectedType == BulletType::Directional)
+			m_SelectedType = BulletType::Automatic;
+		else
+			m_SelectedType = BulletType::Directional;
 	}
 }
 

@@ -7,8 +7,8 @@ class SmallShip;
 class ShootingScene : public Scene
 {
 private:
-	Player* m_PLayer;
-	SmallShip* test;
+	Player* m_PLayer = nullptr;
+	SmallShip* test = nullptr;
 public:
 	void OnInitialize() override;
 	void OnUpdate() override;

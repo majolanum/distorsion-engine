@@ -2,7 +2,7 @@
 #include "SpaceShip.h"
 #include "ShootingScene.h"
 #include "Bullet.h"
-#include "ShootingGame.h"
+#include "EnemyManager.h"
 
 void SpaceShip::Hitted(Bullet* bullet)
 {
@@ -15,15 +15,16 @@ void SpaceShip::Hitted(Bullet* bullet)
 void SpaceShip::Shoot(BulletType bulletType, std::string texturePath)
 {
 	if (bulletType == BulletType::Automatic)
-	{
-		
-		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>({200,200}, {20,20}, texturePath);
+	{		
+		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), {30,30}, texturePath);
 		newBullet->m_BulletType = bulletType;
 		newBullet->SetOwner(this);
+		newBullet->SetTargetShip(EnemyManager::Get()->GetRandomShip());
+
 	}
 	if (bulletType == BulletType::Directional)
 	{
-		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 20,20 }, texturePath);
+		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 40,40 }, texturePath);
 		newBullet->m_BulletType = bulletType;
 		newBullet->SetOwner(this);
 

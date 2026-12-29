@@ -1,9 +1,10 @@
 #include "pch.h"
 #include "EnemyManager.h"
+#include "ShootingScene.h"
+
 #include "SmallShip.h"
 #include "MediumShip.h"
 #include "BigShip.h"
-#include "ShootingScene.h"
 
 EnemyManager* EnemyManager::instance = nullptr;
 
@@ -38,4 +39,45 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 
 	}
 
+}
+
+SpaceShip* EnemyManager::GetRandomShip()
+{
+	int enemyType;
+	bool inChoose = true;
+	do
+	{
+		enemyType = Utils::Srand(1, 3);
+		switch (enemyType)
+		{
+		case 1:	if (enemysVector.smallShips.empty()) continue; break;
+		case 2: if (enemysVector.mediumShips.empty()) continue; break;
+		case 3:	if (enemysVector.bigShips.empty()) continue; break;
+		}
+
+		inChoose = false;
+	} while (inChoose);
+
+	switch (enemyType)
+	{
+	case 1:
+	{
+		int size = enemysVector.smallShips.size() - 1;
+		int i = Utils::Srand(0, size);
+		return static_cast<SpaceShip*>(enemysVector.smallShips[i]);
+	}
+	case 2:
+	{
+		int size = enemysVector.mediumShips.size() - 1;
+		int i = Utils::Srand(0, size);
+		return static_cast<SpaceShip*>(enemysVector.mediumShips[i]);
+	}
+	case 3:
+	{
+
+		int size = enemysVector.bigShips.size() - 1;
+		int i = Utils::Srand(0, size);
+		return static_cast<SpaceShip*>(enemysVector.bigShips[i]);
+	}
+	}
 }

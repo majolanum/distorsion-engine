@@ -4,8 +4,10 @@
 
 void Bullet::OnUpdate()
 {
+	
 	if (m_BulletType == BulletType::Automatic)
 	{
+		SetVelocity({ 0,0 });
 		GoToPosition(m_TargetShip->GetPosition(), m_BulletSpeed);
 	}
 	PassedLimite();

@@ -8,7 +8,7 @@ private:
 	int m_PlayerSpeed = 300;
 	BulletType m_SelectedType = BulletType::Directional;
 
-	bool canShoot;
+	bool canShoot = true;
 	float shootingCooldown = 1.f;
 	float stockShootingCooldown = 1.f;
 	

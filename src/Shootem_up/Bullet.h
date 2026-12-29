@@ -12,11 +12,14 @@ class SpaceShip;
 class Bullet : public Entity
 {
 private:
-	SpaceShip* m_TargetShip;
-	SpaceShip* m_Owner;
+	SpaceShip* m_TargetShip = nullptr;
+	SpaceShip* m_Owner = nullptr;
+
+	float automaticDelay = 0.f;
+	float stockAutomaticDelay = 0.5f;
 
 public:
-	BulletType m_BulletType;
+	BulletType m_BulletType = BulletType::Directional;
 	float m_BulletSpeed = 200.f;
 
 	void OnUpdate() override;

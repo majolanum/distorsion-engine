@@ -4,5 +4,6 @@
 class SmallShip :
     public SpaceShip
 {
+    void OnUpdate() override;
 };
 

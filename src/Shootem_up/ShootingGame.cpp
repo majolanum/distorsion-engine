@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "ShootingGame.h"
 #include "ShootingScene.h"
+#include "Distortion_engine/InputManager.h"
 
 void ShootingGame::OnInitialize()
 {
@@ -12,4 +13,6 @@ void ShootingGame::OnUpdate()
 {
 	if (m_SceneManager->SceneFinished())
 		isRuning = false;
+	if (InputManager::Get()->IsKeyDown(Key_b))
+		Info::IsDebugDraw = !Info::IsDebugDraw;
 }

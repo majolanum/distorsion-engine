@@ -3,6 +3,7 @@
 class SmallShip;
 class MediumShip;
 class BigShip;
+class SpaceShip;
 
 class ShootingScene;
 
@@ -21,10 +22,10 @@ private:
 	{
 		std::vector<SmallShip*> smallShips;
 		std::vector<MediumShip*> mediumShips;
-		std::vector<BigShip*> biglShips;
+		std::vector<BigShip*> bigShips;
 	} enemysVector;
 
-	ShootingScene* m_Scene;
+	ShootingScene* m_Scene = nullptr;
 
 	EnemyManager() {}
 	static EnemyManager* instance;
@@ -37,5 +38,6 @@ public:
 
 	void SetScene(ShootingScene* scene) { m_Scene = scene; };
 	EnemysVector GetVector() { return enemysVector; }
+	SpaceShip* GetRandomShip();
 };
 
