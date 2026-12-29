@@ -1,6 +1,6 @@
 #include "Player.h"
 #include "Distortion_engine/InputManager.h"
-#include "Application/ApplicationInfo.h"
+#include "pch.h"
 
 void Player::OnInitialize()
 {
@@ -10,8 +10,7 @@ void Player::OnInitialize()
 
 void Player::OnUpdate()
 {
-	float dt = ApplicationInfo::GetDeltaTime();
-
+	float dt = Info::GetDeltaTime();
 
 	Move();
 
@@ -24,7 +23,7 @@ void Player::OnUpdate()
 
 	if (InputManager::Get()->IsKeyDown(Key_enter) && canShoot)
 	{
-		Shoot(m_SelectedType,"../../res/Shootem_up/PlayerBullets/PlayerBullet1.png");
+		Shoot(m_SelectedType, "../../res/Shootem_up / PlayerBullets / PlayerBullet1.png");
 		canShoot = false;
 		shootingCooldown = stockShootingCooldown;
 	}
