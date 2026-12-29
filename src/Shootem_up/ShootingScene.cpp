@@ -12,6 +12,8 @@ void ShootingScene::OnInitialize()
 
 void ShootingScene::OnUpdate()
 {
+	EnemyManager::Get()->Update();
+
 	if (InputManager::Get()->IsKeyDown(Key_echap))
 		m_SceneCompleted = true;
 }

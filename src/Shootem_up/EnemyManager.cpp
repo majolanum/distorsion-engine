@@ -24,6 +24,8 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 	case EnemyType::SmallShip:
 	{
 		SmallShip* newShip = m_Scene->CreateEntity<SmallShip>(position, { 50,50 }, "../../res/Shootem_up/SmallEnemy.png");
+		newShip->AddLifePoint(3);
+		enemysVector.smallShips.push_back(newShip);
 	}
 	case EnemyType::MediumShip:
 	{

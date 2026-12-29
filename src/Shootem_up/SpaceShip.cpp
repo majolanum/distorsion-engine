@@ -6,19 +6,23 @@
 
 void SpaceShip::Hitted(Bullet* bullet)
 {
+	m_LifeAmount -= 1;
+	bullet->Destroy();
+	if (m_LifeAmount == 0)
+		Destroy();
 }
 
-void SpaceShip::Shoot(BulletType bulletType)
+void SpaceShip::Shoot(BulletType bulletType, std::string texturePath)
 {
 	if (bulletType == BulletType::Automatic)
 	{
-		Bullet* newBullet = ApplicationInfo::ActualGame->GetActualScene()->CreateEntity<Bullet>({ 200,200 }, { 20,20 }, ApplicationInfo::GetTemplateLink());
+		Bullet* newBullet = ApplicationInfo::ActualGame->GetActualScene()->CreateEntity<Bullet>({ 200,200 }, { 20,20 }, texturePath);
 		newBullet->m_BulletType = bulletType;
 		newBullet->SetOwner(this);
 	}
 	if (bulletType == BulletType::Directional)
 	{
-		Bullet* newBullet = ApplicationInfo::ActualGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 20,20 }, ApplicationInfo::GetTemplateLink());
+		Bullet* newBullet = ApplicationInfo::ActualGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 20,20 }, texturePath);
 		newBullet->m_BulletType = bulletType;
 		newBullet->SetOwner(this);
 

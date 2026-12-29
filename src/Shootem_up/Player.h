@@ -7,6 +7,10 @@ class Player : public SpaceShip
 private:
 	int m_PlayerSpeed = 300;
 	BulletType m_SelectedType = BulletType::Directional;
+
+	bool canShoot;
+	float shootingCooldown = 1.f;
+	float stockShootingCooldown = 1.f;
 	
 public:
 	void OnInitialize() override;

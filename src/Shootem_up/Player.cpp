@@ -1,17 +1,33 @@
 #include "Player.h"
-#include"Distortion_engine/InputManager.h"
-
+#include "Distortion_engine/InputManager.h"
+#include "Application/ApplicationInfo.h"
 
 void Player::OnInitialize()
 {
 	shipType = ShipType::Player;
+	m_LifeAmount = 3;
 }
 
 void Player::OnUpdate()
 {
+	float dt = ApplicationInfo::GetDeltaTime();
+
+
 	Move();
-	if (InputManager::Get()->IsKeyDown(Key_enter))
-		Shoot(m_SelectedType);
+
+	if(canShoot == false)
+	{
+		shootingCooldown -= dt;
+		if (shootingCooldown <= 0)
+			canShoot = true;
+	}
+
+	if (InputManager::Get()->IsKeyDown(Key_enter) && canShoot)
+	{
+		Shoot(m_SelectedType,"../../res/Shootem_up/PlayerBullets/PlayerBullet1.png");
+		canShoot = false;
+		shootingCooldown = stockShootingCooldown;
+	}
 }
 
 void Player::Move()

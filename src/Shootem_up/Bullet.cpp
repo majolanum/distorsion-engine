@@ -15,6 +15,7 @@ void Bullet::OnCollide(Entity* collideWith)
 {
 	if (collideWith == m_Owner) return;
 	if (static_cast<SpaceShip*>(collideWith)->shipType == m_Owner->shipType) return;
+	static_cast<SpaceShip*>(collideWith)->Hitted(this);
 }
 
 void Bullet::PassedLimite()
