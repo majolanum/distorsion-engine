@@ -1,6 +1,6 @@
+#include "pch.h"
 #include "Bullet.h"
 #include "SpaceShip.h"
-#include "pch.h"
 
 void Bullet::OnUpdate()
 {

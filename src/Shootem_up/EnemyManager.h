@@ -1,6 +1,4 @@
 #pragma once
-#include <vector>
-#include "Lib2d/Vector2f.h"
 
 class SmallShip;
 class MediumShip;

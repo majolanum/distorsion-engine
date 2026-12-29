@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "ShootingScene.h"
 #include "Distortion_engine/InputManager.h"
 #include "Player.h"

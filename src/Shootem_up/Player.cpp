@@ -1,6 +1,6 @@
+#include "pch.h"
 #include "Player.h"
 #include "Distortion_engine/InputManager.h"
-#include "pch.h"
 
 void Player::OnInitialize()
 {

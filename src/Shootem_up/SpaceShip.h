@@ -1,7 +1,4 @@
 #pragma once
-#include <string>
-
-#include "Lib2d/Vector2f.h"
 #include "Bullet.h"
 
 enum class ShipType

@@ -1,8 +1,8 @@
+#include "pch.h"
 #include "SpaceShip.h"
 #include "ShootingScene.h"
 #include "Bullet.h"
 #include "ShootingGame.h"
-#include "pch.h"
 
 void SpaceShip::Hitted(Bullet* bullet)
 {
