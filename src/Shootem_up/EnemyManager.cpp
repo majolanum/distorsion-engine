@@ -15,10 +15,6 @@ EnemyManager* EnemyManager::Get()
 	return instance;
 }
 
-void EnemyManager::Update()
-{
-}
-
 void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 {
 	switch (type)

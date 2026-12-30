@@ -15,8 +15,7 @@ private:
 	SpaceShip* m_TargetShip = nullptr;
 	SpaceShip* m_Owner = nullptr;
 
-	float automaticDelay = 0.f;
-	float stockAutomaticDelay = 0.5f;
+	float automaticLifeDelay = 3.f;
 
 public:
 	BulletType m_BulletType = BulletType::Directional;

@@ -6,8 +6,10 @@ void Bullet::OnUpdate()
 {	
 	if (m_BulletType == BulletType::Automatic)
 	{
-		SetVelocity({ 0,0 });
 		GoToPosition(m_TargetShip->GetPosition(), m_BulletSpeed);
+		automaticLifeDelay -= Info::GetDeltaTime();
+		if (automaticLifeDelay < 0)
+			Destroy();
 	}
 	PassedLimite();
 }

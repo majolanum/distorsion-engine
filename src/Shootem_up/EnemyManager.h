@@ -4,7 +4,7 @@ class SmallShip;
 class MediumShip;
 class BigShip;
 class SpaceShip;
-
+class Player;
 class ShootingScene;
 
 enum class EnemyType
@@ -26,6 +26,7 @@ private:
 	} enemysVector;
 
 	ShootingScene* m_Scene = nullptr;
+	SpaceShip* m_Player;
 
 	EnemyManager() {}
 	static EnemyManager* instance;
@@ -33,9 +34,11 @@ private:
 public:
 	static EnemyManager* Get();
 
-	void Update();
 	void CreateNewEnemy(EnemyType type, Vector2f position);
 
+	void SetPlayer(SpaceShip* player) { m_Player = player; }
+	SpaceShip* GetPlayer() const { return m_Player ; }
+	
 	void SetScene(ShootingScene* scene) { m_Scene = scene; };
 	EnemysVector GetVector() { return enemysVector; }
 	SpaceShip* GetRandomShip();

@@ -23,7 +23,7 @@ void Player::OnUpdate()
 
 	if (InputManager::Get()->IsKeyDown(Key_enter) && canShoot)
 	{
-		Shoot(m_SelectedType, "../../res/Shootem_up/PlayerBullets/PlayerTracker3.png");
+		Shoot(m_SelectedType, shipType, "../../res/Shootem_up/PlayerBullets/PlayerTracker3.png");
 		canShoot = false;
 		shootingCooldown = stockShootingCooldown;
 	}

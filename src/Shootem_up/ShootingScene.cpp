@@ -8,15 +8,14 @@ void ShootingScene::OnInitialize()
 {
 	m_PLayer = CreateEntity<Player>({ 10,10 }, { 100,100 }, "../../res/shootem_up/Player.png");
 	EnemyManager::Get()->SetScene(this);
-	EnemyManager::Get()->CreateNewEnemy(EnemyType::SmallShip, { 100,100 });
-	EnemyManager::Get()->CreateNewEnemy(EnemyType::MediumShip, { 200,200 });
-	EnemyManager::Get()->CreateNewEnemy(EnemyType::BigShip, { 300,300 });
+	EnemyManager::Get()->SetPlayer(m_PLayer);
+	EnemyManager::Get()->CreateNewEnemy(EnemyType::MediumShip, { WindowWith,200.f });
+	EnemyManager::Get()->CreateNewEnemy(EnemyType::BigShip, { 500.f,300.f });
 }
 
 void ShootingScene::OnUpdate()
 {
-	EnemyManager::Get()->Update();
-
+	EnemyManager::Get();
 	if (InputManager::Get()->IsKeyDown(Key_echap))
 		m_SceneCompleted = true;
 }
