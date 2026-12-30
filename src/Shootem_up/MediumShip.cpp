@@ -3,33 +3,37 @@
 
 void MediumShip::OnInitialize()
 {
-	targetX = Utils::Srand(0, WindowHeight);
-	Vector2f pos = GetPosition();
-	GoToDirection({ (float)targetX,GetPosition().y }, shipSpeed);
+	LauncheShip();
 };
 
 void MediumShip::OnUpdate()
 {
 	Vector2f pos = GetPosition();
-	
-	if (pos.x <= targetX && stop == false)
+
+	if (pos.x <= m_TargetX && stop == false)
 	{
 		stop = true;
-		GoToDirection({ targetX, 0.f }, shipSpeed);
+		GoToDirection({ m_TargetX, 0.f }, shipSpeed);
 	}
 	if (stop)
 	{
 		cooldown -= Info::GetDeltaTime();
 		if (pos.y <= 0)
-			GoToDirection({ targetX, WindowWith }, shipSpeed);
+			GoToDirection({ m_TargetX, WindowWith }, shipSpeed);
 
 		if (pos.y >= WindowHeight)
-			GoToDirection({ targetX, 0.f }, shipSpeed);
+			GoToDirection({ m_TargetX, 0.f }, shipSpeed);
 	}
 
 	if (cooldown < 0)
 	{
-		Shoot(BulletType::Directional, shipType ,"../../res/Shootem_up/PlayerBullets/PlayerBullet3.png");
+		Shoot(BulletType::Directional, shipType);
 		cooldown = stockCooldown;
 	}
+}
+
+void MediumShip::LauncheShip()
+{
+	m_TargetX = Utils::Srand(0, WindowHeight);
+	GoToDirection({ (float)m_TargetX,GetPosition().y }, shipSpeed);
 }

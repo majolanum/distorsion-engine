@@ -21,7 +21,7 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 	{
 	case EnemyType::SmallShip:
 	{
-		SmallShip* newShip = m_Scene->CreateEntity<SmallShip>(position, { 50,50 }, "../../res/Shootem_up/SmallEnemy.png");
+		SmallShip* newShip = m_Scene->CreateEntity<SmallShip>(position, { 40,40 }, "../../res/Shootem_up/SmallEnemy.png");
 		newShip->AddLifePoint(1);
 		enemysVector.smallShips.push_back(newShip);
 		break;
@@ -43,6 +43,11 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 
 	}
 
+}
+
+void EnemyManager::Update()
+{
+	
 }
 
 SpaceShip* EnemyManager::GetRandomShip()

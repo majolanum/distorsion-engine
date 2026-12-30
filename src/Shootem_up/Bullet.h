@@ -21,6 +21,7 @@ public:
 	BulletType m_BulletType = BulletType::Directional;
 	float m_BulletSpeed = 200.f;
 
+	void SetBulletTexture();
 	void OnUpdate() override;
 	void OnCollide(Entity* collideWith) override;
 

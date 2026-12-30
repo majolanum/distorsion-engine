@@ -12,8 +12,10 @@ void SpaceShip::Hitted(Bullet* bullet)
 		Destroy();
 }
 
-void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType, std::string texturePath)
+void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType)
 {
+	std::string texturePath = Info::GetTemplateLink();
+
 	if (bulletType == BulletType::Automatic)
 	{
 		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 30,30 }, texturePath);
@@ -24,6 +26,7 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType, std::string t
 			newBullet->SetTargetShip(EnemyManager::Get()->GetRandomShip());
 		else
 			newBullet->SetTargetShip(EnemyManager::Get()->GetPlayer());
+		newBullet->SetBulletTexture();
 	}
 
 	if (bulletType == BulletType::Directional)
@@ -38,6 +41,7 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType, std::string t
 		else
 			target = { 0.f,GetPosition().y };
 
-		newBullet->GoToPosition(target, newBullet->m_BulletSpeed);
+		newBullet->GoToPosition(target, newBullet->m_BulletSpeed*2);
+		newBullet->SetBulletTexture();
 	}
 }

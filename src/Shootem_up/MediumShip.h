@@ -5,7 +5,7 @@ class MediumShip :
     public SpaceShip
 {
 private:
-    float targetX;
+    float m_TargetX;
     float shipSpeed = 200.f;
     bool stop = false;
 
@@ -15,6 +15,8 @@ private:
 public:
     void OnInitialize() override;
     void OnUpdate() override;
+
+    void LauncheShip();
 
 };
 

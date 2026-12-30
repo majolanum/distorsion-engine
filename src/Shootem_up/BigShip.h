@@ -4,14 +4,15 @@
 class BigShip : public SpaceShip
 {
 private:
-	float shipSpeed = 200.f;
+	float shipSpeed = 10.f;
 
 	float cooldown;
-	float stockCooldown = 1.0f;
+	float stockCooldown = 3.0f;
 
 public:
 	void OnInitialize() override;
 	void OnUpdate() override;
+	void LauncheShip();
 
 };
 

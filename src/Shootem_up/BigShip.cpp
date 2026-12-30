@@ -3,6 +3,7 @@
 
 void BigShip::OnInitialize()
 {
+	LauncheShip();
 }
 
 void BigShip::OnUpdate()
@@ -10,7 +11,12 @@ void BigShip::OnUpdate()
 	cooldown -= Info::GetDeltaTime();
 	if(cooldown < 0)
 	{
-		Shoot(BulletType::Automatic, shipType, "../../res/Shootem_up/PlayerBullets/PlayerTracker3.png");
+		Shoot(BulletType::Automatic, shipType);
 		cooldown = stockCooldown;
 	}
+}
+
+void BigShip::LauncheShip()
+{
+	GoToDirection({ 0.f, GetPosition().y }, shipSpeed);
 }

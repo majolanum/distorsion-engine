@@ -35,6 +35,7 @@ public:
 	static EnemyManager* Get();
 
 	void CreateNewEnemy(EnemyType type, Vector2f position);
+	void Update();
 
 	void SetPlayer(SpaceShip* player) { m_Player = player; }
 	SpaceShip* GetPlayer() const { return m_Player ; }
