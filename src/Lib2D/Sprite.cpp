@@ -31,13 +31,13 @@ void Sprite::Draw(Window* w)
 	if (m_Texture == nullptr)
 	{
 		m_Texture = SDL_CreateTextureFromSurface(w->m_Renderer, m_Surface);
+		std::cout << SDL_GetError();
 		SDL_DestroySurface(m_Surface); m_Surface = nullptr;
 		//SDL_QueryTexture(m_Texture, NULL, NULL, &m_Width, &m_Height);
 	}
 
 	SDL_FRect dst = { m_Position.x, m_Position.y, m_Width,m_Height };
 	SDL_RenderTexture(w->m_Renderer, m_Texture, NULL, &dst);
-	std::cout << SDL_GetError();
 }
 
 Sprite::~Sprite()

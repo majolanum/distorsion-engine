@@ -5,7 +5,7 @@
 
 using namespace Utils;
 
-int Srand(int min, int max)
+int Utils::Srand(int min, int max)
 {
 	int r = min + (rand() % (max - min + 1));
 	return r;
@@ -74,3 +74,4 @@ void Utils::FileManager::Write(int lineNumber, std::string newText)
 {
 
 }
+

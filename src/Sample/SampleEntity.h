@@ -4,6 +4,7 @@
 class SampleEntity : public Entity
 {
 public:
+	int test = 3;
 	bool isCollide = false;
 
 	bool EndScene = false;
