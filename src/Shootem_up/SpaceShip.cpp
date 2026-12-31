@@ -43,7 +43,7 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType)
 			target = { 0.f,GetPosition().y };
 
 		newBullet->GoToPosition(target, newBullet->m_BulletSpeed*2);
-s		newBullet->UpdateBulletTexture(1);
+		newBullet->UpdateBulletTexture(1);
 		newBullet->SetPosition(GetPosition());
 	}
 }

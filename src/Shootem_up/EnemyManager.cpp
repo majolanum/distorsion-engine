@@ -56,7 +56,7 @@ void EnemyManager::Update()
 		smallShipCooldown = stockSmallShipCooldown;
 	}
 
-	if (actualWave < 4 && waveCooldown < 0)
+	if (actualWave <= numberOfWave && waveCooldown < 0)
 	{
 		SpawnNextWave(actualWave);
 		actualWave++;
@@ -66,7 +66,7 @@ void EnemyManager::Update()
 
 void EnemyManager::SpawnNextWave(int waveNumber)
 {
-	std::string wave = Utils::FileManager::Get()->Read(waveNumber, "../../res/Shootem_up/Niveau1.txt");
+	std::string wave = Utils::FileManager::Get()->Read(waveNumber, "../../res/Shootem_up/Level1.txt");
 
 	for (int i = 0; i < wave.size(); i++)
 	{

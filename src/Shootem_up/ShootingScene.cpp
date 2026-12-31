@@ -6,9 +6,10 @@
 
 void ShootingScene::OnInitialize()
 {
-	m_PLayer = CreateEntity<Player>({ 10,10 }, { 100,100 }, "../../res/shootem_up/Player.png");
+	m_PLayer = CreateEntity<Player>({ 10,10 }, { 100,100 }, "../../res/Shootem_up/Player.png");
 	EnemyManager::Get()->SetScene(this);
 	EnemyManager::Get()->SetPlayer(m_PLayer);
+	EnemyManager::Get()->SetNumberOfWave(Utils::FileManager::Get()->GetNumberOfLine("../../res/Shootem_up/Level1.txt"));
 }
 
 void ShootingScene::OnUpdate()

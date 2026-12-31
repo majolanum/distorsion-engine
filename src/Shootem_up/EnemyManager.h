@@ -33,10 +33,9 @@ private:
 	
 	float firstYrow = WindowHeight/7.f;
 	int actualWave = 0;
+	int numberOfWave = 0;
 	float waveCooldown = 0.f;
 	float stockwaveCooldown = 4.f;
-
-
 
 	EnemyManager() {}
 	static EnemyManager* instance;
@@ -47,6 +46,7 @@ public:
 	void CreateNewEnemy(EnemyType type, Vector2f position);
 	void Update();
 	void SpawnNextWave(int waveNumber);
+	void SetNumberOfWave(int waveNumber) { numberOfWave = waveNumber; }
 
 	void SetPlayer(SpaceShip* player) { m_Player = player; }
 	SpaceShip* GetPlayer() const { return m_Player ; }
