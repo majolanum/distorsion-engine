@@ -1,9 +1,10 @@
 #pragma once
 #include "SpaceShip.h"
 
-class SmallShip :
-    public SpaceShip
+class SmallShip : public SpaceShip
 {
+    void OnInitialize()  override { LauncheShip(); }
     void OnUpdate() override;
+    void LauncheShip();
 };
 
