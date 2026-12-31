@@ -17,6 +17,12 @@ void UiManager::SetHealthBar(int* lifeVariable, Vector2f positionTopLeft, float 
 	m_Element.push_back(newHealthBar);
 }
 
+void UiManager::Update()
+{
+	for (UiElement* element : m_Element)
+		element->Update();
+}
+
 void UiManager::DrawUI(Window* w)
 {
 	for (UiElement* element : m_Element)
@@ -31,17 +37,24 @@ HealthBar::HealthBar(int* lifeVariable, Vector2f positionTopLeft, float elementS
 	for (int i = 1; i <= *m_LifeVariable; i++)
 	{
 		Entity* newElement = new Entity();
-		newElement->SetPosition(positionTopLeft + (elementSize * i) + 10.f);
+
+		Vector2f pos;
+		pos.y = m_PositionTopLeft.y;
+		pos.x = positionTopLeft.x + (elementSize + 10.f) * i ;
+
+		newElement->SetSize({ elementSize,elementSize });
+		newElement->SetPosition(pos);
 		newElement->SetCollider(false, ColliderType::Non);
+
 		m_HealthBarElement.push_back(newElement);
 	}
 }
 
 void HealthBar::Update()
 {
-	for (int i = 1; i <= maxLifeAmount; i++)
+	for (int i = 0; i < maxLifeAmount; i++)
 	{
-		if (i > *m_LifeVariable)
+		if (i+1 > *m_LifeVariable)
 			m_HealthBarElement[i]->ChangeTexturePath(m_TextureLifeDamage);
 		else
 			m_HealthBarElement[i]->ChangeTexturePath(m_TextureLifeFull);

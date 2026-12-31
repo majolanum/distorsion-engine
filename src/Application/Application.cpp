@@ -53,6 +53,7 @@ void Application::RunApplication()
 	{
 		FixedUpdate();
 		m_ActualGame->Update(ApplicationInfo::GetDeltaTime());
+		UiManager::Get()->Update();
 		if (!m_ActualGame->isRuning)
 		{
 			m_ActualGame->EndGame();
