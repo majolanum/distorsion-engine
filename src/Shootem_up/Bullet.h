@@ -17,11 +17,15 @@ private:
 
 	float automaticLifeDelay = 2.f;
 
+	int animationIndex = 1;
+	float animationDelay = 0.3f;
+	float stockAnimationDelay = 0.3f;
+
 public:
 	BulletType m_BulletType = BulletType::Directional;
 	float m_BulletSpeed = 200.f;
 
-	void SetBulletTexture();
+	void UpdateBulletTexture(int animationIndex);
 	void OnUpdate() override;
 	void OnCollide(Entity* collideWith) override;
 

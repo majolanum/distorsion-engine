@@ -10,8 +10,7 @@ enum class ShipType
 class SpaceShip: public Entity
 {
 protected:
-	int m_LifeAmount = 3;
-
+	int m_LifeAmount = 0;
 	
 public:
 	ShipType shipType = ShipType::Enemy;

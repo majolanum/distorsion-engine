@@ -28,8 +28,15 @@ private:
 	ShootingScene* m_Scene = nullptr;
 	SpaceShip* m_Player;
 
-	float smallShipCooldown;
+	float smallShipCooldown = 0.f;
 	float stockSmallShipCooldown = 2.f;
+	
+	float firstYrow = WindowHeight/7.f;
+	int actualWave = 0;
+	float waveCooldown = 0.f;
+	float stockwaveCooldown = 4.f;
+
+
 
 	EnemyManager() {}
 	static EnemyManager* instance;
@@ -39,6 +46,7 @@ public:
 
 	void CreateNewEnemy(EnemyType type, Vector2f position);
 	void Update();
+	void SpawnNextWave(int waveNumber);
 
 	void SetPlayer(SpaceShip* player) { m_Player = player; }
 	SpaceShip* GetPlayer() const { return m_Player ; }

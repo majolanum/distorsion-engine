@@ -48,20 +48,36 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 void EnemyManager::Update()
 {
 	smallShipCooldown -= Info::GetDeltaTime();
+	waveCooldown -= Info::GetDeltaTime();
 	if (smallShipCooldown < 0)
 	{
 		for (SpaceShip* ship : enemysVector.smallShips)
 			ship->Shoot(BulletType::Directional, ShipType::Enemy);
 		smallShipCooldown = stockSmallShipCooldown;
 	}
-	SpawnNextWave(0);
+
+	if (actualWave < 4 && waveCooldown < 0)
+	{
+		SpawnNextWave(actualWave);
+		actualWave++;
+		waveCooldown = stockwaveCooldown;
+	}
 }
 
 void EnemyManager::SpawnNextWave(int waveNumber)
 {
 	std::string wave = Utils::FileManager::Get()->Read(waveNumber, "../../res/Shootem_up/Niveau1.txt");
 
-
+	for (int i = 0; i < wave.size(); i++)
+	{
+		std::cout << wave[i];
+		switch (wave[i])
+		{
+		case 'X': { CreateNewEnemy(EnemyType::SmallShip, { WindowWith,firstYrow * (i + 1) }); break; }
+		case 'Y': { CreateNewEnemy(EnemyType::MediumShip, { WindowWith,firstYrow * (i + 1) }); break; }
+		case 'I': { CreateNewEnemy(EnemyType::BigShip, { WindowWith,firstYrow * (i + 1) }); break; }
+		}
+	}
 }
 
 SpaceShip* EnemyManager::GetRandomShip()

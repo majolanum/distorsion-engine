@@ -26,7 +26,7 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType)
 			newBullet->SetTargetShip(EnemyManager::Get()->GetRandomShip());
 		else
 			newBullet->SetTargetShip(EnemyManager::Get()->GetPlayer());
-		newBullet->SetBulletTexture();
+		newBullet->UpdateBulletTexture(1);
 		newBullet->SetPosition(GetPosition());
 	}
 
@@ -43,7 +43,7 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType)
 			target = { 0.f,GetPosition().y };
 
 		newBullet->GoToPosition(target, newBullet->m_BulletSpeed*2);
-		newBullet->SetBulletTexture();
+s		newBullet->UpdateBulletTexture(1);
 		newBullet->SetPosition(GetPosition());
 	}
 }

@@ -2,8 +2,10 @@
 #include "Bullet.h"
 #include "SpaceShip.h"
 
-void Bullet::SetBulletTexture()
+void Bullet::UpdateBulletTexture(int animationIndex)
 {
+	std::string newPath;
+	std::string index = std::to_string(animationIndex);
 	switch (m_BulletType)
 	{
 	case BulletType::Directional:
@@ -11,13 +13,9 @@ void Bullet::SetBulletTexture()
 		switch (m_Owner->shipType)
 		{
 		case ShipType::Enemy:
-		{
-			ChangeTexturePath("../../res/Shootem_up/EnemyBullets/EnemyBullet3.png"); break;
-		}
+			newPath = "../../res/Shootem_up/EnemyBullets/EnemyBullet";break;
 		case ShipType::Player:
-		{
-			ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerBullet3.png"); break;
-		}
+			newPath = "../../res/Shootem_up/PlayerBullets/PlayerBullet"; break;
 		}
 		break;
 	}
@@ -26,19 +24,27 @@ void Bullet::SetBulletTexture()
 		switch (m_Owner->shipType)
 		{
 		case ShipType::Enemy:
-			ChangeTexturePath("../../res/Shootem_up/EnemyBullets/EnemyTracker3.png"); break;
-
+			newPath = "../../res/Shootem_up/EnemyBullets/EnemyTracker"; break;
 		case ShipType::Player:
-			ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerTracker3.png"); break;
-
+			newPath = "../../res/Shootem_up/PlayerBullets/PlayerTracker"; break;
 		}
 		break;
 	}
 	}
+	newPath += index;
+	ChangeTexturePath(newPath + ".png");
 }
 
 void Bullet::OnUpdate()
 {
+	animationDelay -= Info::GetDeltaTime();
+	if (animationDelay < 0 && animationIndex <= 3)
+	{
+		UpdateBulletTexture(animationIndex);
+		animationIndex++;
+		animationDelay = stockAnimationDelay;
+	}
+
 	if (m_BulletType == BulletType::Automatic)
 	{
 		GoToPosition(m_TargetShip->GetPosition(), m_BulletSpeed);
