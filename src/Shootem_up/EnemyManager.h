@@ -28,6 +28,9 @@ private:
 	ShootingScene* m_Scene = nullptr;
 	SpaceShip* m_Player;
 
+	float smallShipCooldown;
+	float stockSmallShipCooldown = 2.f;
+
 	EnemyManager() {}
 	static EnemyManager* instance;
 

@@ -27,13 +27,14 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType)
 		else
 			newBullet->SetTargetShip(EnemyManager::Get()->GetPlayer());
 		newBullet->SetBulletTexture();
+		newBullet->SetPosition(GetPosition());
 	}
 
 	if (bulletType == BulletType::Directional)
 	{
-		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 40,40 }, texturePath);
+		Bullet* newBullet = CurrentGame->GetActualScene()->CreateEntity<Bullet>(GetPosition(), { 40,20 }, texturePath);
 		newBullet->m_BulletType = bulletType;
-		newBullet->SetOwner(this);
+		newBullet->SetOwner(this);	
 		Vector2f target;
 
 		if (shooterType == ShipType::Player)
@@ -43,5 +44,6 @@ void SpaceShip::Shoot(BulletType bulletType, ShipType shooterType)
 
 		newBullet->GoToPosition(target, newBullet->m_BulletSpeed*2);
 		newBullet->SetBulletTexture();
+		newBullet->SetPosition(GetPosition());
 	}
 }

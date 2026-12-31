@@ -7,7 +7,7 @@ void Player::OnInitialize()
 {
 	shipType = ShipType::Player;
 	m_LifeAmount = 3;
-	UiManager::Get()->SetHealthBar(&m_LifeAmount, { 0,0 }, 50.f, "../../res/Shootem_up/HearthFull.png", "../../res/Shootem_up/HearthDamage.png");
+	UiManager::Get()->SetHealthBar(&m_LifeAmount, { 30,30 }, 50.f, "../../res/Shootem_up/HearthFull.png", "../../res/Shootem_up/HearthDamage.png");
 }
 
 void Player::OnUpdate()
@@ -58,13 +58,10 @@ void Player::Move()
 
 void Player::CheckLimite()
 {
-	Vector2f pos = GetPosition(0,0);
+	Vector2f pos = GetPosition();
+		SetPosition({ pos});
 	if (pos.x < 0)
-	{
-		std::cout << pos.x << " / " << pos.y << std::endl;
-		SetPosition({ 0.f,pos.y },0,0);
-		std::cout << GetPosition().x << " / " << GetPosition().y << std::endl;
-	}
+		SetPosition({ 0.f,pos.y });
 	if (pos.x > WindowWith)
 		SetPosition({ WindowWith,pos.y });
 	if (pos.y < 0)

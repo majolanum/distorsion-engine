@@ -12,7 +12,7 @@ void Bullet::SetBulletTexture()
 		{
 		case ShipType::Enemy:
 		{
-			ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerBullet3.png"); break;
+			ChangeTexturePath("../../res/Shootem_up/EnemyBullets/EnemyBullet3.png"); break;
 		}
 		case ShipType::Player:
 		{
@@ -26,7 +26,7 @@ void Bullet::SetBulletTexture()
 		switch (m_Owner->shipType)
 		{
 		case ShipType::Enemy:
-			ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerTracker3.png"); break;
+			ChangeTexturePath("../../res/Shootem_up/EnemyBullets/EnemyTracker3.png"); break;
 
 		case ShipType::Player:
 			ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerTracker3.png"); break;

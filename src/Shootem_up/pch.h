@@ -8,7 +8,6 @@
 #include "Lib2D/Vector2f.h"
 #include "Distortion_engine/Utils.h"
 #include "Distortion_engine/Game.h"
-#include "Distortion_engine/Scene.h"
 #include "Application/ApplicationInfo.h"
 
 #define Info ApplicationInfo

@@ -21,7 +21,7 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 	{
 	case EnemyType::SmallShip:
 	{
-		SmallShip* newShip = m_Scene->CreateEntity<SmallShip>(position, { 40,40 }, "../../res/Shootem_up/SmallEnemy.png");
+		SmallShip* newShip = m_Scene->CreateEntity<SmallShip>(position, { 50,50 }, "../../res/Shootem_up/SmallEnemy.png");
 		newShip->AddLifePoint(1);
 		enemysVector.smallShips.push_back(newShip);
 		break;
@@ -47,7 +47,21 @@ void EnemyManager::CreateNewEnemy(EnemyType type, Vector2f position)
 
 void EnemyManager::Update()
 {
-	
+	smallShipCooldown -= Info::GetDeltaTime();
+	if (smallShipCooldown < 0)
+	{
+		for (SpaceShip* ship : enemysVector.smallShips)
+			ship->Shoot(BulletType::Directional, ShipType::Enemy);
+		smallShipCooldown = stockSmallShipCooldown;
+	}
+	SpawnNextWave(0);
+}
+
+void EnemyManager::SpawnNextWave(int waveNumber)
+{
+	std::string wave = Utils::FileManager::Get()->Read(waveNumber, "../../res/Shootem_up/Niveau1.txt");
+
+
 }
 
 SpaceShip* EnemyManager::GetRandomShip()
