@@ -84,13 +84,13 @@ void Entity::SetPosition(Vector2f position, float anchorX, float anchorY)
 	if (m_EntityType == EntityType::Circle)
 	{
 		float size = m_Radius * 2.0f;
-		m_Position.x = position.x + size * anchorX;
-		m_Position.y = position.y + size * anchorY;
+		m_Position.x = position.x - size * anchorX;
+		m_Position.y = position.y - size * anchorY;
 	}
 	else
 	{
-		m_Position.x = position.x + m_Width * anchorX;
-		m_Position.y = position.y + m_Height * anchorY;
+		m_Position.x = position.x - m_Width * anchorX;
+		m_Position.y = position.y - m_Height * anchorY;
 	}
 }
 

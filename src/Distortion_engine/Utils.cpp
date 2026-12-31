@@ -59,19 +59,31 @@ std::ifstream& FileManager::Open(std::string filePath)
 
 std::string FileManager::Read(int ligne, std::string filePath)
 {
-	std::string IngoredLigne;
-	std::string SaveLigne;
-	std::ifstream& File = Open(filePath);
-	
+	std::string ingoredLigne;
+	std::string saveLigne;
+	std::ifstream &file = Open(filePath);
+	file.seekg(0);
 	for (int i = 0; i < ligne; i++)
-		std::getline(File, IngoredLigne);
+		std::getline(file, ingoredLigne);
 
-	while (std::getline(File, SaveLigne))
-		return SaveLigne;
+	while (std::getline(file, saveLigne))
+		return saveLigne;
 }
 
 void Utils::FileManager::Write(int lineNumber, std::string newText)
 {
 
+}
+
+int Utils::FileManager::GetNumberOfLine(std::string filePath)
+{
+	std::ifstream &file = Open(filePath);
+	std::string temp;
+	int amount = 0;
+
+	while (std::getline(file, temp))
+		amount++;
+
+	return amount;
 }
 

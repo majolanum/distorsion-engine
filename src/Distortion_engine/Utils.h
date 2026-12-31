@@ -20,6 +20,7 @@ namespace Utils
 		static FileManager* Get();
 		std::string Read(int lineNumber, std::string filePath);
 		void Write(int lineNumber, std::string newText);
+		int GetNumberOfLine(std::string filePath);
 	};
 
 #define DeletePtr(p) {if(p){delete p; p = nullptr;}}
