@@ -119,7 +119,7 @@ void Entity::GoToDirection(Vector2f position, float speed)
 	m_Target.TargetDirection = m_Target.TargetPosition - GetPosition();
 	m_Target.TargetDirection.Normalize();
 
-	AddVelocity(m_Target.TargetDirection * speed);
+	SetVelocity(m_Target.TargetDirection * speed);
 }
 
 void Entity::GoToPosition(Vector2f position, float speed)

@@ -4,6 +4,7 @@
 #include "Lib2d/Debug.h"
 
 #include "Distortion_engine/InputManager.h"
+#include "Distortion_engine/UiManager.h"
 #include "Distortion_engine/Timer.h"
 
 Application* Application::instance = nullptr;
@@ -73,6 +74,7 @@ void Application::DrawApplication()
 	{
 		m_ActualGame->DrawActualGame(m_MainWindow);
 	}
+	UiManager::Get()->DrawUI(m_MainWindow);
 	Debug::Draw(m_MainWindow->GetRenderer());
 }
 

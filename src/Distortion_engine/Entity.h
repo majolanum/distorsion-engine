@@ -86,6 +86,7 @@ public:
 	friend class Collider;
 	friend class Scene;
 	friend class Wall;
+	friend class HealthBar;
 };
 
 #include "Entity.inl"
