@@ -56,7 +56,7 @@ void EnemyManager::Update()
 		smallShipCooldown = stockSmallShipCooldown;
 	}
 
-	if (actualWave <= numberOfWave && waveCooldown < 0)
+	if (actualWave < numberOfWave && waveCooldown < 0)
 	{
 		SpawnNextWave(actualWave);
 		actualWave++;
