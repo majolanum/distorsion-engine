@@ -4,6 +4,7 @@
 #include "Lib2d/Debug.h"
 
 #include "Distortion_engine/InputManager.h"
+#include "Distortion_engine/Fond.h"
 #include "Distortion_engine/UiManager.h"
 #include "Distortion_engine/Timer.h"
 
@@ -54,6 +55,8 @@ void Application::RunApplication()
 		FixedUpdate();
 		m_ActualGame->Update(ApplicationInfo::GetDeltaTime());
 		UiManager::Get()->Update();
+		Fond::Get()->Update();
+
 		if (!m_ActualGame->isRuning)
 		{
 			m_ActualGame->EndGame();
@@ -71,6 +74,7 @@ void Application::RunApplication()
 
 void Application::DrawApplication()
 {
+	Fond::Get()->DrawFond(m_MainWindow);
 	if (m_ActualGame != nullptr)
 	{
 		m_ActualGame->DrawActualGame(m_MainWindow);
@@ -78,6 +82,7 @@ void Application::DrawApplication()
 	UiManager::Get()->DrawUI(m_MainWindow);
 	Debug::Draw(m_MainWindow->GetRenderer());
 }
+
 
 void Application::EndApplication()
 {

@@ -1,7 +1,7 @@
 #pragma once
 #include "Vector2f.h"
 
-class Transformable
+class Transformable 
 {
 protected:
 	Vector2f m_Position;
