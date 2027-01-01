@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "ShootingScene.h"
 #include "Distortion_engine/InputManager.h"
+#include "Distortion_engine/Fond.h"
 #include "Player.h"
 #include "EnemyManager.h"
 
@@ -10,6 +11,7 @@ void ShootingScene::OnInitialize()
 	EnemyManager::Get()->SetScene(this);
 	EnemyManager::Get()->SetPlayer(m_PLayer);
 	EnemyManager::Get()->SetNumberOfWave(3);//Utils::FileManager::Get()->GetNumberOfLine("../../res/Shootem_up/Level1.txt"));
+	Fond::Get()->AddLayer("../../res/Shootem_up/Background.png", 30.f);
 }
 
 void ShootingScene::OnUpdate()

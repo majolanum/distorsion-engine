@@ -1,5 +1,7 @@
 #include "pch.h"
 #include "SmallShip.h"
+#include "EnemyManager.h"
+
 
 void SmallShip::OnUpdate()
 {
@@ -31,4 +33,9 @@ void SmallShip::OnUpdate()
 void SmallShip::LauncheShip()
 {
 	SetVelocity({ -100.f,100.f });
+}
+
+void SmallShip::OnDestroy()
+{
+	EnemyManager::Get()->RemoveShip(this);
 }

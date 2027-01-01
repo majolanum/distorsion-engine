@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "BigShip.h"
+#include "EnemyManager.h"
 
 void BigShip::OnInitialize()
 {
@@ -19,4 +20,9 @@ void BigShip::OnUpdate()
 void BigShip::LauncheShip()
 {
 	GoToDirection({ 0.f, GetPosition().y }, shipSpeed);
+}
+
+void BigShip::OnDestroy()
+{
+	EnemyManager::Get()->RemoveShip(this);
 }

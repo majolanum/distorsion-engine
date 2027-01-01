@@ -17,6 +17,6 @@ public:
     void OnUpdate() override;
 
     void LauncheShip();
-
+    void OnDestroy() override;
 };
 

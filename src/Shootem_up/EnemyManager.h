@@ -31,7 +31,7 @@ private:
 	float smallShipCooldown = 0.f;
 	float stockSmallShipCooldown = 2.f;
 	
-	float firstYrow = WindowHeight/7.f;
+	float firstYrow = WindowHeight/8.f;
 	int actualWave = 0;
 	int numberOfWave = 0;
 	float waveCooldown = 0.f;
@@ -52,7 +52,10 @@ public:
 	SpaceShip* GetPlayer() const { return m_Player ; }
 	
 	void SetScene(ShootingScene* scene) { m_Scene = scene; };
-	EnemysVector GetVector() { return enemysVector; }
+	void RemoveShip(SpaceShip* ship);
+
+	int GetNumberEnemy();
 	SpaceShip* GetRandomShip();
+
 };
 

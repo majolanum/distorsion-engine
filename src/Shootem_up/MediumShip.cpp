@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "MediumShip.h"
+#include "EnemyManager.h"
 
 void MediumShip::OnInitialize()
 {
@@ -34,6 +35,11 @@ void MediumShip::OnUpdate()
 
 void MediumShip::LauncheShip()
 {
-	m_TargetX = Utils::Srand(0, WindowHeight);
+	m_TargetX = Utils::Srand(WindowHeight*0.5f, WindowHeight);
 	GoToDirection({ (float)m_TargetX,GetPosition().y }, shipSpeed);
+}
+
+void MediumShip::OnDestroy()
+{
+	EnemyManager::Get()->RemoveShip(this);
 }

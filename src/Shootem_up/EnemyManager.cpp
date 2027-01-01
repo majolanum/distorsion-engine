@@ -56,7 +56,7 @@ void EnemyManager::Update()
 		smallShipCooldown = stockSmallShipCooldown;
 	}
 
-	if (actualWave < numberOfWave && waveCooldown < 0)
+	if (actualWave < numberOfWave && waveCooldown < 0 && GetNumberEnemy() < 10)
 	{
 		SpawnNextWave(actualWave);
 		actualWave++;
@@ -78,6 +78,32 @@ void EnemyManager::SpawnNextWave(int waveNumber)
 		case 'I': { CreateNewEnemy(EnemyType::BigShip, { WindowWith,firstYrow * (i + 1) }); break; }
 		}
 	}
+}
+
+void EnemyManager::RemoveShip(SpaceShip* ship)
+{
+	if (dynamic_cast<SmallShip*>(ship))
+	{
+		auto It = std::find(enemysVector.smallShips.begin(), enemysVector.smallShips.end(), ship);
+		enemysVector.smallShips.erase(It);
+	}
+	if (dynamic_cast<MediumShip*>(ship))
+	{
+		auto It = std::find(enemysVector.mediumShips.begin(), enemysVector.mediumShips.end(), ship);
+		enemysVector.mediumShips.erase(It);
+	}
+	if (dynamic_cast<BigShip*>(ship))
+	{
+		auto It = std::find(enemysVector.bigShips.begin(), enemysVector.bigShips.end(), ship);
+		enemysVector.bigShips.erase(It);
+	}
+
+
+}
+
+int EnemyManager::GetNumberEnemy()
+{
+	return enemysVector.smallShips.size() + enemysVector.mediumShips.size() + enemysVector.bigShips.size();
 }
 
 SpaceShip* EnemyManager::GetRandomShip()

@@ -13,6 +13,7 @@ public:
 	void OnInitialize() override;
 	void OnUpdate() override;
 	void LauncheShip();
+	void OnDestroy() override;
 
 };
 
