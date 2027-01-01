@@ -62,7 +62,8 @@ std::string FileManager::Read(int ligne, std::string filePath)
 	std::string ingoredLigne;
 	std::string saveLigne;
 	std::ifstream &file = Open(filePath);
-	file.seekg(0);
+	file.seekg(0, std::ios::beg);
+
 	for (int i = 0; i < ligne; i++)
 		std::getline(file, ingoredLigne);
 
