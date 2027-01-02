@@ -6,17 +6,28 @@
 
 class Window;
 
-struct UiElement
+struct UiElement : public Sprite
 {
-	std::string saveTexturPath;
-protected:
-	virtual void Initialize(Vector2f position) = 0;
+private:
+	void Draw(Window* w);
+
+public:
+	virtual void Initialize() = 0;
 	virtual void Update() = 0;
-	virtual void Draw(Window* w) = 0;
+
+	void SetSize(Vector2f newSize);
+	void SetPosition(Vector2f position, float anchorX = 0.5f, float anchorY = 0.5f);
 	friend class UiManager;
+	friend class HealthBar;
 };
 
-class HealthBar : public UiElement
+struct HealthBarElement :public UiElement
+{
+	void Initialize() override;
+	void Update() override;
+};
+
+class HealthBar
 {
 private:
 	int* m_LifeVariable;
@@ -28,12 +39,12 @@ private:
 	std::string m_TextureLifeFull;
 	std::string m_TextureLifeDamage;
 
-	std::vector<Entity*> m_HealthBarElement;
+	std::vector<HealthBarElement*> m_HealthBarElement;
 
-	HealthBar(int* lifeVariable,float elementSize);
-	void Initialize(Vector2f position) override;
-	void Update() override;
-	void Draw(Window* w) override;
+	HealthBar(int* lifeVariable, Vector2f postition, float elementSize);
+	void Initialize();
+	void Update();
+	void Draw(Window* w);
 
 	friend class UiManager;
 };
@@ -45,17 +56,19 @@ private:
 	static UiManager* instance;
 
 	std::vector<UiElement*>m_AllElements;
+	std::vector < HealthBar*> m_HealthBars;
+
 	void Update();
 	void DrawUI(Window* w);
 
 public:
 	static UiManager* Get();
 
-	void SetHealthBar(int* lifeVariable, Vector2f position, 
+	void SetHealthBar(int* lifeVariable, Vector2f position,
 		float elementSize, std::string textureLifeFull, std::string textureLifeDamage);
-	
+
 	template<typename T>
-	void AddElement(Vector2f position,std::string texturPath);
+	void AddElement(Vector2f position, Vector2f size, std::string texturPath);
 	template<typename T>
 	T* GetElement();
 
@@ -63,11 +76,13 @@ public:
 };
 
 template<typename T>
-inline void UiManager::AddElement(Vector2f position, std::string texturPath)
+inline void UiManager::AddElement(Vector2f position, Vector2f size, std::string texturPath)
 {
 	T* newElement = new T();
-	static_cast<UiElement*>(newElement)->Initialize(position);
-	static_cast<UiElement*>(newElement)->saveTexturPath = texturPath;
+	static_cast<UiElement*>(newElement)->Initialize();
+	static_cast<UiElement*>(newElement)->ChangeTexturePath(texturPath);
+	static_cast<UiElement*>(newElement)->SetSize(size);
+	static_cast<UiElement*>(newElement)->SetPosition(position);
 	m_AllElements.push_back(newElement);
 }
 

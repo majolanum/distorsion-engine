@@ -11,16 +11,19 @@ UiManager* UiManager::Get()
 
 void UiManager::SetHealthBar(int* lifeVariable, Vector2f positionTopLeft, float elementSize, std::string textureLifeFull, std::string textureLifeDamage)
 {
-	HealthBar* newHealthBar = new HealthBar(lifeVariable, elementSize);
+	HealthBar* newHealthBar = new HealthBar(lifeVariable, positionTopLeft, elementSize);
 	newHealthBar->m_TextureLifeFull = textureLifeFull;
 	newHealthBar->m_TextureLifeDamage = textureLifeDamage;
-	newHealthBar->Initialize(positionTopLeft);
-	m_AllElements.push_back(newHealthBar);
+	newHealthBar->Initialize();
+	m_HealthBars.push_back(newHealthBar);
 }
 
 void UiManager::Update()
 {
 	for (UiElement* element : m_AllElements)
+		element->Update();
+
+	for (HealthBar* element : m_HealthBars)
 		element->Update();
 }
 
@@ -28,29 +31,29 @@ void UiManager::DrawUI(Window* w)
 {
 	for (UiElement* element : m_AllElements)
 		element->Draw(w);
+	for (HealthBar* element : m_HealthBars)
+		element->Draw(w);
 }
 
-HealthBar::HealthBar(int* lifeVariable,float elementSize)
+HealthBar::HealthBar(int* lifeVariable,Vector2f position,float elementSize)
 {
 	m_LifeVariable = lifeVariable; 
 	m_ElementSize = elementSize;
+	m_PositionTopLeft = position;
 	maxLifeAmount = *m_LifeVariable;
 }
 
-void HealthBar::Initialize(Vector2f position)
+void HealthBar::Initialize()
 {	
-	m_PositionTopLeft = position;
 	for (int i = 1; i <= *m_LifeVariable; i++)
 	{
-		Entity* newElement = new Entity();
-
+		HealthBarElement *newElement = new HealthBarElement();
 		Vector2f pos;
 		pos.y = m_PositionTopLeft.y;
 		pos.x = m_PositionTopLeft.x + (m_ElementSize + 10.f) * i;
 
 		newElement->SetSize({ m_ElementSize,m_ElementSize });
 		newElement->SetPosition(pos);
-		newElement->SetCollider(false, ColliderType::Non);
 
 		m_HealthBarElement.push_back(newElement);
 	}
@@ -69,7 +72,31 @@ void HealthBar::Update()
 
 void HealthBar::Draw(Window* w)
 {
-	for (Entity* element : m_HealthBarElement)
+	for (UiElement* element : m_HealthBarElement)
 		element->Draw(w);
 }
 
+void UiElement::Draw(Window* w)
+{
+	Sprite::Draw(w);
+}
+
+void UiElement::SetSize(Vector2f newSize)
+{
+	m_Width = newSize.x;
+	m_Height = newSize.y;
+}
+
+void UiElement::SetPosition(Vector2f position, float anchorX, float anchorY)
+{
+	m_Position.x = position.x - m_Width * anchorX;
+	m_Position.y = position.y - m_Height * anchorY;
+}
+
+void HealthBarElement::Initialize()
+{
+}
+
+void HealthBarElement::Update()
+{
+}

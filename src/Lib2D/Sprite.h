@@ -14,14 +14,14 @@ private:
 	SDL_Surface* m_Surface = {};
 	SDL_Texture* m_Texture = {};
 	
+	void LoadTexture(const char* TexturePath);
 protected:
 	float m_Width = 0.0f;
 	float m_Height = 0.0f;
-	void ChangeTexturePath(std::string newTexturePath);
 
 public:
 	Sprite() : Transformable() {};
-	void LoadTexture(const char* TexturePath);
+	void ChangeTexturePath(std::string newTexturePath);
 	void SetTextureSize(float newWidth, float newHeight) { m_Width = newWidth; m_Height = newHeight; }
 	void Draw(Window*) override;
 

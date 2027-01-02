@@ -141,7 +141,7 @@ void Scene::CreatWall(Vector2f topLeft, Vector2f size, std::string texturPath, C
 	Wall* newWall = new Wall();
 	if (texturPath.empty() == false)
 	{
-		newWall->LoadTexture(texturPath.c_str());
+		newWall->ChangeTexturePath(texturPath.c_str());
 		newWall->haveSprite = true;
 	}
 	newWall->SetPosition(topLeft);
