@@ -1,22 +1,29 @@
 #include "pch.h"
 #include "Player.h"
 #include "Distortion_engine/InputManager.h"
-#include "Distortion_engine/UiManager.h"
 
 void Player::OnInitialize()
 {
 	shipType = ShipType::Player;
 	m_LifeAmount = 3;
 	UiManager::Get()->SetHealthBar(&m_LifeAmount, { 30,30 }, 50.f, "../../res/Shootem_up/HearthFull.png", "../../res/Shootem_up/HearthDamage.png");
+	UiWeapon =UiManager::Get()->AddElement<PlayerWeapon>({ 100.f,WindowHeight - 60.f},{50,40}, "../../res/Shootem_up/PlayerBullets/PlayerBullet3.png");
+	UiWeapon->SetPlayer(this);
 }
 
 void Player::OnUpdate()
 {
 	float dt = Info::GetDeltaTime();
-
+	weaponCooldown -= dt;
 	Move();
 	CheckLimite();
 
+	if (canChangeWeapon == false)
+	{
+		weaponCooldown -= dt;
+		if (weaponCooldown < 0 <= 0)
+			canChangeWeapon = true;
+	}
 	if (canShoot == false)
 	{
 		shootingCooldown -= dt;
@@ -31,12 +38,14 @@ void Player::OnUpdate()
 		shootingCooldown = stockShootingCooldown;
 	}
 
-	if (InputManager::Get()->IsKeyRelease(Key_x))
+	if (InputManager::Get()->IsKeyRelease(Key_x) && canChangeWeapon)
 	{
 		if (m_SelectedType == BulletType::Directional)
 			m_SelectedType = BulletType::Automatic;
 		else
 			m_SelectedType = BulletType::Directional;
+		UiWeapon->WeaponChange();
+		weaponCooldown = 0.5f;
 	}
 }
 
@@ -68,4 +77,33 @@ void Player::CheckLimite()
 		SetPosition({ pos.x,0.f });
 	if (pos.y > WindowHeight)
 		SetPosition({ pos.x,WindowHeight });
+}
+
+void PlayerWeapon::Initialize()
+{
+
+}
+
+void PlayerWeapon::Update()
+{
+}
+
+
+void PlayerWeapon::WeaponChange()
+{
+	switch (m_Player->m_SelectedType)
+	{
+	case BulletType::Directional:
+	{
+		ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerBullet3.png");
+		SetSize({ 50, 30 });
+		break;
+	}
+	case BulletType::Automatic:
+	{
+		ChangeTexturePath("../../res/Shootem_up/PlayerBullets/PlayerTracker3.png");
+		SetSize({ 40, 40 });
+		break;
+	}
+	}
 }
